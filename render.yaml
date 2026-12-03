@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: cineindex
+    runtime: python
+    plan: free
+    buildCommand: python --version
+    startCommand: python server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: CINEINDEX_HOST
+        value: 0.0.0.0
+      - key: PYTHON_VERSION
+        value: 3.12.7

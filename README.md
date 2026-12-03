@@ -25,15 +25,28 @@ python server.py
 | `CINEINDEX_HOST` | `127.0.0.1` | 监听地址 |
 | `PORT` | `8765` | 监听端口 |
 
-## 部署到 Koyeb（免费）
+## 部署到 Render（免费）
 
 1. 将本仓库推送到 GitHub
-2. 注册并登录 [Koyeb](https://www.koyeb.com)
-3. *Create Web Service* → 选择本 GitHub 仓库
-4. 构建系统自动读取 `railpack.json`（监听 `0.0.0.0:8000`），实例类型选 **Free**
-5. 部署完成后获得 `https://<app-name>-<org>.koyeb.app` 公开地址
+2. 注册并登录 [Render](https://render.com)
+3. 在 Render 控制台选择 **New → Blueprint**
+4. 连接 GitHub 并选择本仓库
+5. Render 会自动读取根目录的 `render.yaml`，创建免费 Web Service
+6. 部署完成后获得 `https://<app-name>.onrender.com` 公开地址
 
-> 免费实例空闲时会休眠，首次访问约需 10~30 秒唤醒，之后正常。
+`render.yaml` 已配置：
+
+```text
+运行时：Python 3.12.7
+构建命令：python --version
+启动命令：python server.py
+监听地址：0.0.0.0
+端口：使用 Render 提供的 PORT 环境变量
+健康检查：/api/health
+免费实例：空闲 15 分钟后休眠，下次访问自动唤醒
+```
+
+> 免费实例不适合生产环境。网站会实时抓取第三方评分平台，部署后请实际验证搜索与图片代理功能。
 
 ## 许可
 
