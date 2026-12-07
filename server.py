@@ -571,6 +571,67 @@ def contains_cjk(value: Any) -> bool:
     return bool(re.search(r"[\u3400-\u9fff]", plain_text(value)))
 
 
+def make_short_review(text: Any, source: str, url: str, author: Any = "", rating: Any = "") -> dict[str, Any]:
+    cleaned = plain_text(text)
+    if not cleaned:
+        return {}
+    return {
+        "text": cleaned,
+        "source": plain_text(source),
+        "url": plain_text(url),
+        "author": plain_text(author),
+        "rating": plain_text(rating),
+    }
+
+
+def fetch_douban_short_reviews(subject_url: str) -> list[dict[str, Any]]:
+    match = re.search(r"/subject/(\d+)", subject_url or "")
+    if not match:
+        return []
+    subject_id = match.group(1)
+    key = f"douban-short-reviews:{subject_id}"
+    cached = cache_get(key)
+    if cached is not None:
+        return cached
+    url = f"https://m.douban.com/rexxar/api/v2/movie/{subject_id}/interests?count=20&order_by=hot&start=0"
+    try:
+        data = request_json(
+            url,
+            referer=f"https://m.douban.com/movie/subject/{subject_id}/",
+            mobile=True,
+            timeout=14,
+        )
+    except Exception:
+        cache_set(key, [], ttl=15 * 60)
+        return []
+    reviews = []
+    seen = set()
+    for item in data.get("interests", []) if isinstance(data, dict) else []:
+        comment = plain_text(item.get("comment"))
+        if not comment:
+            continue
+        dedupe_key = normalize(comment)
+        if dedupe_key in seen:
+            continue
+        user = item.get("user") or {}
+        rating = item.get("rating") or {}
+        score = as_float(rating.get("value"))
+        review = make_short_review(
+            comment,
+            "豆瓣",
+            f"https://movie.douban.com/subject/{subject_id}/comments/",
+            user.get("name"),
+            f"{score:g}/5" if score else "",
+        )
+        if review:
+            reviews.append(review)
+            seen.add(dedupe_key)
+        if len(reviews) >= 12:
+            break
+    cache_set(key, reviews, ttl=6 * 60 * 60)
+    return reviews
+
+
 def translated_chinese_search(query: str, year: int | None = None) -> list[dict[str, Any]]:
     """Last-resort identity lookup when Douban search and detail are both unavailable."""
     if not contains_cjk(query):
@@ -1101,6 +1162,91 @@ def title_candidates(base: dict[str, Any], localized: dict[str, Any], query: str
     return candidates[:8]
 
 
+def parse_letterboxd_short_reviews(document: str, url: str) -> list[dict[str, Any]]:
+    reviews = []
+    seen = set()
+    articles = re.findall(r"<article\b[^>]*>.*?</article>", document, re.I | re.S)
+    for article in articles:
+        if "js-spoiler-container" in article:
+            continue
+        body_match = re.search(
+            r'(<div[^>]*class="[^"]*js-review-body[^"]*"[^>]*>)(.*?)</div>',
+            article,
+            re.I | re.S,
+        )
+        if not body_match or "hidden" in body_match.group(1).lower():
+            continue
+        text = plain_text(body_match.group(2))
+        if len(text) < 4 or normalize(text) in seen:
+            continue
+        author_match = re.search(r'<strong[^>]*class="[^"]*displayname[^"]*"[^>]*>(.*?)</strong>', article, re.I | re.S)
+        link_match = re.search(r'<a[^>]*class="[^"]*context[^"]*"[^>]*href="([^"]+)"', article, re.I)
+        review_url = urllib.parse.urljoin(url, html.unescape(link_match.group(1))) if link_match else url
+        review = make_short_review(
+            text,
+            "Letterboxd",
+            review_url,
+            author_match.group(1) if author_match else "",
+        )
+        if review:
+            reviews.append(review)
+            seen.add(normalize(text))
+        if len(reviews) >= 12:
+            break
+    return reviews
+
+
+def parse_rottentomatoes_short_reviews(document: str, url: str) -> list[dict[str, Any]]:
+    reviews = []
+    seen = set()
+    cards = re.findall(r"<review-card-critic\b.*?</review-card-critic>", document, re.I | re.S)
+    for card in cards:
+        text_match = re.search(r'<span[^>]*slot=["\']review["\'][^>]*>(.*?)</span>', card, re.I | re.S)
+        if not text_match:
+            continue
+        text = plain_text(text_match.group(1))
+        if len(text) < 4 or normalize(text) in seen:
+            continue
+        author_match = re.search(r'<rt-link[^>]*slot=["\']name["\'][^>]*>(.*?)</rt-link>', card, re.I | re.S)
+        publication_match = re.search(r'<rt-link[^>]*slot=["\']publication["\'][^>]*>(.*?)</rt-link>', card, re.I | re.S)
+        author = plain_text(author_match.group(1)) if author_match else ""
+        publication = plain_text(publication_match.group(1)) if publication_match else ""
+        review = make_short_review(text, "烂番茄", url, " · ".join(part for part in (author, publication) if part))
+        if review:
+            reviews.append(review)
+            seen.add(normalize(text))
+        if len(reviews) >= 12:
+            break
+    return reviews
+
+
+def parse_metacritic_short_reviews(document: str, url: str) -> list[dict[str, Any]]:
+    reviews = []
+    seen = set()
+    starts = [match.start() for match in re.finditer(r'data-testid=["\']review-card["\']', document, re.I)]
+    for index, start in enumerate(starts):
+        end = starts[index + 1] if index + 1 < len(starts) else start + 12000
+        card = document[start:end]
+        text_match = re.search(r'data-testid=["\']review-quote-text["\'][^>]*>(.*?)</div>', card, re.I | re.S)
+        if not text_match:
+            continue
+        text = plain_text(text_match.group(1))
+        if len(text) < 4 or normalize(text) in seen:
+            continue
+        publication_match = re.search(r'data-testid=["\']review-card-author["\'][^>]*>(.*?)</span>', card, re.I | re.S)
+        author_match = re.search(r'data-testid=["\']review-author["\'][^>]*>(.*?)</a>', card, re.I | re.S)
+        publication = plain_text(publication_match.group(1)) if publication_match else ""
+        author = plain_text(author_match.group(1)) if author_match else ""
+        author = re.sub(r"^By\s+", "", author, flags=re.I)
+        review = make_short_review(text, "Metacritic", url, " · ".join(part for part in (author, publication) if part))
+        if review:
+            reviews.append(review)
+            seen.add(normalize(text))
+        if len(reviews) >= 12:
+            break
+    return reviews
+
+
 def fetch_letterboxd(base: dict[str, Any], candidates: list[str]) -> dict[str, Any]:
     source = source_base("Letterboxd")
     source.update({"max": 5, "url": "https://letterboxd.com/", "message": "未找到匹配条目"})
@@ -1142,6 +1288,7 @@ def fetch_letterboxd(base: dict[str, Any], candidates: list[str]) -> dict[str, A
                 if not any(normalize(a) == normalize(b) for a in page_directors for b in base.get("director", [])):
                     continue
             aggregate = rating_aggregate(movie)
+            source["shortReviews"] = parse_letterboxd_short_reviews(document, url)
             score = as_float(aggregate.get("ratingValue")) if aggregate else None
             if not score:
                 source["url"] = url
@@ -1297,6 +1444,7 @@ def fetch_rottentomatoes(base: dict[str, Any], candidates: list[str]) -> dict[st
                 if not any(normalize(a) == normalize(b) for a in page_directors for b in base.get("director", [])):
                     continue
             aggregate = rating_aggregate(movie) or {}
+            source["shortReviews"] = parse_rottentomatoes_short_reviews(document, url)
             critics = scorecard.get("criticsScore") or {}
             score = as_float(critics.get("scorePercent") or aggregate.get("ratingValue"))
             if not score:
@@ -1413,6 +1561,7 @@ def fetch_metacritic(base: dict[str, Any], candidates: list[str]) -> dict[str, A
                 if not any(normalize(a) == normalize(b) for a in page_directors for b in base.get("director", [])):
                     continue
             aggregate = rating_aggregate(movie)
+            source["shortReviews"] = parse_metacritic_short_reviews(document, url)
             score = as_float(aggregate.get("ratingValue")) if aggregate else None
             if not score:
                 source["url"] = url
@@ -1458,6 +1607,261 @@ def calculate_composite(ratings: dict[str, dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+ADVICE_GENRE_PROFILES = {
+    "剧情": {"mood": "沉浸剧情", "audience": "剧情片爱好者", "focus": "人物命运、情感表达与故事推进"},
+    "喜剧": {"mood": "轻松下饭", "audience": "喜剧片爱好者", "focus": "幽默节奏、表演喜感与娱乐性"},
+    "爱情": {"mood": "情感共鸣", "audience": "爱情片爱好者", "focus": "人物关系、情感变化与浪漫表达"},
+    "科幻": {"mood": "视觉冒险", "audience": "科幻迷", "focus": "世界观设定、想象力与技术伦理"},
+    "悬疑": {"mood": "烧脑推理", "audience": "悬疑片爱好者", "focus": "线索铺陈、悬念营造与反转设计"},
+    "惊悚": {"mood": "紧张刺激", "audience": "惊悚片爱好者", "focus": "紧张节奏、压迫氛围与心理博弈"},
+    "恐怖": {"mood": "惊悚挑战", "audience": "恐怖片爱好者", "focus": "恐怖氛围、惊吓节奏与心理压迫"},
+    "动作": {"mood": "热血爽快", "audience": "动作片爱好者", "focus": "动作场面、追逐节奏与正邪冲突"},
+    "冒险": {"mood": "视觉冒险", "audience": "冒险片爱好者", "focus": "旅程结构、未知环境与成长主题"},
+    "动画": {"mood": "想象世界", "audience": "动画电影爱好者", "focus": "视觉风格、想象力与情感表达"},
+    "犯罪": {"mood": "高能博弈", "audience": "犯罪片爱好者", "focus": "犯罪动机、黑白博弈与人性冲突"},
+    "历史": {"mood": "时代回望", "audience": "历史题材爱好者", "focus": "时代背景、历史事件与人物选择"},
+    "战争": {"mood": "厚重现实", "audience": "战争片爱好者", "focus": "战争环境、个体命运与人性考验"},
+    "奇幻": {"mood": "奇幻旅程", "audience": "奇幻电影爱好者", "focus": "奇幻设定、想象世界与英雄旅程"},
+    "家庭": {"mood": "温暖共鸣", "audience": "家庭题材爱好者", "focus": "亲情关系、家庭矛盾与代际沟通"},
+    "传记": {"mood": "人物纪实", "audience": "传记片爱好者", "focus": "真实人物、人生轨迹与时代印记"},
+    "音乐": {"mood": "旋律共鸣", "audience": "音乐电影爱好者", "focus": "音乐表达、舞台魅力与人物梦想"},
+    "歌舞": {"mood": "视听盛宴", "audience": "歌舞片爱好者", "focus": "歌舞场面、视觉调度与情绪表达"},
+    "西部": {"mood": "荒野史诗", "audience": "西部片爱好者", "focus": "荒野法则、边疆生活与个人救赎"},
+    "武侠": {"mood": "侠义江湖", "audience": "武侠片爱好者", "focus": "江湖秩序、侠义精神与动作美学"},
+    "纪录片": {"mood": "真实观察", "audience": "纪录片爱好者", "focus": "真实事件、社会观察与信息获取"},
+    "运动": {"mood": "热血励志", "audience": "体育题材爱好者", "focus": "竞技压力、团队精神与成长过程"},
+}
+
+ADVICE_GENRE_ALIASES = {
+    "剧情": "剧情", "戏剧": "剧情", "drama": "剧情",
+    "喜剧": "喜剧", "comedy": "喜剧",
+    "爱情": "爱情", "romance": "爱情", "romantic": "爱情",
+    "科幻": "科幻", "sciencefiction": "科幻", "scifi": "科幻",
+    "悬疑": "悬疑", "mystery": "悬疑",
+    "惊悚": "惊悚", "thriller": "惊悚",
+    "恐怖": "恐怖", "horror": "恐怖",
+    "动作": "动作", "action": "动作",
+    "冒险": "冒险", "adventure": "冒险",
+    "动画": "动画", "animation": "动画", "animated": "动画",
+    "犯罪": "犯罪", "crime": "犯罪",
+    "历史": "历史", "history": "历史", "historical": "历史",
+    "战争": "战争", "war": "战争",
+    "奇幻": "奇幻", "fantasy": "奇幻",
+    "家庭": "家庭", "family": "家庭",
+    "传记": "传记", "biography": "传记", "biographical": "传记",
+    "音乐": "音乐", "music": "音乐", "musical": "音乐",
+    "歌舞": "歌舞", "musicalfilm": "歌舞",
+    "西部": "西部", "western": "西部",
+    "武侠": "武侠", "wuxia": "武侠",
+    "纪录片": "纪录片", "documentary": "纪录片", "doc": "纪录片",
+    "运动": "运动", "体育": "运动", "sport": "运动", "sports": "运动",
+}
+
+ADVICE_THEME_KEYWORDS = {
+    "家庭亲情": ["家庭", "父母", "父子", "母女", "亲情", "婚姻", "孩子", "母亲", "父亲", "家人", "family", "mother", "father"],
+    "成长蜕变": ["成长", "青春", "少年", "校园", "梦想", "自我", "comingofage", "growingup"],
+    "犯罪调查": ["犯罪", "凶手", "谋杀", "警察", "黑帮", "监狱", "毒品", "抢劫", "murder", "crime", "detective"],
+    "爱情关系": ["爱情", "恋人", "相爱", "感情", "婚礼", "失恋", "romance", "love"],
+    "友情伙伴": ["友情", "朋友", "伙伴", "兄弟", "friendship", "friend"],
+    "生存危机": ["生存", "荒岛", "灾难", "末世", "逃离", "survival", "apocalypse", "disaster"],
+    "人性救赎": ["人性", "道德", "欲望", "救赎", "背叛", "权力", "redemption", "betrayal", "justice"],
+    "历史时代": ["历史", "战争", "真实事件", "改编自", "historical", "true story"],
+    "治愈希望": ["治愈", "温暖", "希望", "陪伴", "人生", "healing", "hope", "inspiration"],
+    "悬疑真相": ["悬疑", "真相", "秘密", "谜团", "反转", "mystery", "secret", "twist"],
+    "科技未来": ["科幻", "未来", "宇宙", "人工智能", "时间旅行", "梦境", "记忆", "潜意识", "future", "space", "artificial intelligence", "dream", "subconscious"],
+    "社会议题": ["社会", "阶级", "种族", "贫困", "society", "class", "poverty"],
+}
+
+
+def advice_canonical_genres(values: Any) -> list[str]:
+    result = []
+    if not isinstance(values, list):
+        values = [values] if values else []
+    for value in values:
+        for part in re.split(r"[/、，,｜|]", plain_text(value)):
+            canonical = ADVICE_GENRE_ALIASES.get(identity_key(part))
+            if canonical and canonical not in result:
+                result.append(canonical)
+    return result
+
+
+def advice_themes(synopsis: Any) -> list[str]:
+    text = plain_text(synopsis).casefold()
+    if not text:
+        return []
+    matches = []
+    theme_order = list(ADVICE_THEME_KEYWORDS)
+    for theme, keywords in ADVICE_THEME_KEYWORDS.items():
+        count = sum(1 for keyword in keywords if keyword.casefold() in text)
+        if count:
+            matches.append((count, theme))
+    matches.sort(key=lambda item: (-item[0], theme_order.index(item[1])))
+    return [theme for _, theme in matches[:3]]
+
+
+def advice_runtime_minutes(runtime: Any) -> int | None:
+    text = plain_text(runtime).casefold()
+    if not text:
+        return None
+    hours = re.search(r"(\d+(?:\.\d+)?)\s*(?:h|小时|个小时|hrs?)", text)
+    minutes = re.search(r"(\d+(?:\.\d+)?)\s*(?:m|min|mins|minute|minutes|分钟)", text)
+    if hours or minutes:
+        total = float(hours.group(1)) * 60 if hours else 0
+        total += float(minutes.group(1)) if minutes else 0
+        return int(round(total)) if total > 0 else None
+    only_minutes = re.fullmatch(r"\s*(\d+)\s*", text)
+    return int(only_minutes.group(1)) if only_minutes and int(only_minutes.group(1)) > 0 else None
+
+
+def build_viewing_advice(movie: dict[str, Any]) -> dict[str, Any]:
+    genres = advice_canonical_genres(movie.get("genres"))
+    themes = advice_themes(movie.get("synopsis"))
+    directors = [plain_text(name) for name in movie.get("director", []) if plain_text(name)]
+    cast = [plain_text(name) for name in movie.get("cast", []) if plain_text(name)]
+    countries = [plain_text(name) for name in movie.get("countries", []) if plain_text(name)]
+    composite = movie.get("composite") or {}
+    score = as_float(composite.get("score"))
+    available = int(composite.get("available") or 0)
+    normalized = []
+    rating_names = {"imdb": "IMDb", "douban": "豆瓣", "letterboxd": "Letterboxd", "metacritic": "Metacritic", "rottentomatoes": "烂番茄"}
+    for key, name in rating_names.items():
+        source = (movie.get("ratings") or {}).get(key) or {}
+        source_score = as_float(source.get("score"))
+        maximum = as_float(source.get("max"))
+        if source.get("status") == "ok" and source_score and maximum:
+            normalized.append((source_score / maximum * 10, name))
+    normalized.sort(key=lambda item: item[0], reverse=True)
+    strongest = normalized[0] if normalized else None
+    spread = normalized[0][0] - normalized[-1][0] if len(normalized) > 1 else 0
+
+    if score is not None and score >= 8.5 and available >= 3:
+        headline = "口碑强劲，建议优先安排观看"
+        verdict = "多个平台评价较高，整体口碑比较稳健"
+        score_label = "强烈推荐"
+    elif score is not None and score >= 7.5:
+        headline = "整体口碑良好，值得一看"
+        verdict = "多数平台给出正面评价，适合按类型偏好选择"
+        score_label = "推荐观看"
+    elif score is not None and score >= 6.5:
+        headline = "口碑中规中矩，按个人口味选择"
+        verdict = "基础口碑尚可，但类型与节奏偏好会影响体验"
+        score_label = "按口味选择"
+    elif score is not None:
+        headline = "评价存在分歧，建议先试看再决定"
+        verdict = "整体评分不高或平台之间差异较大，建议降低预期"
+        score_label = "谨慎参考"
+    else:
+        headline = "评分数据有限，先看简介与预告"
+        verdict = "有效评分来源不足，暂时无法形成稳定口碑判断"
+        score_label = "数据有限"
+
+    genre_text = "、".join(genres[:3]) if genres else "类型暂未明确"
+    theme_text = "、".join(themes[:2])
+    profile = ADVICE_GENRE_PROFILES.get(genres[0], {}) if genres else {}
+    focuses = []
+    for genre in genres[:3]:
+        focus = ADVICE_GENRE_PROFILES.get(genre, {}).get("focus")
+        if focus and focus not in focuses:
+            focuses.append(focus)
+    if themes:
+        type_reason = f"影片包含{genre_text}元素，简介围绕{theme_text}等题材展开"
+        if focuses:
+            type_reason += f"，看点集中在{'、'.join(focuses[:2])}"
+        type_reason += "，适合对这类故事感兴趣的观众。"
+    elif genres:
+        type_reason = f"影片以{genre_text}为主要类型"
+        if focuses:
+            type_reason += f"，看点集中在{'、'.join(focuses[:2])}"
+        type_reason += "。"
+    else:
+        type_reason = "类型与题材资料暂缺，建议先阅读剧情简介和预告，再判断是否符合个人口味。"
+
+    if score is not None and strongest:
+        rating_reason = f"综合参考分 {score:.1f}/10，其中{strongest[1]}折算后最高（{strongest[0]:.1f}/10）。"
+        if spread >= 2.5:
+            rating_reason += " 各平台评价差异较明显，说明不同观众群体的接受度可能不同。"
+        elif available >= 3:
+            rating_reason += " 多个平台评分方向较一致。"
+        else:
+            rating_reason += " 有效评分来源偏少，结论仅作参考。"
+    elif normalized:
+        rating_reason = "综合分暂不可用，但已有部分平台评分；建议结合各站原分与评价人数一起判断。"
+    else:
+        rating_reason = "暂未获取到有效平台评分，建议参考原站短评、预告和剧情简介。"
+
+    if directors and cast:
+        people_reason = f"由{directors[0]}执导，{cast[0]}" + (f"、{cast[1]}" if len(cast) > 1 else "") + " 等主演。导演与演员阵容可作为选片参考。"
+    elif directors:
+        people_reason = f"由{directors[0]}执导，适合关注导演个人风格与作者表达的观众。"
+    elif cast:
+        people_reason = f"{cast[0]}" + (f"、{cast[1]}" if len(cast) > 1 else "") + " 等主演，演员阵容是这部影片的主要看点之一。"
+    else:
+        people_reason = "演职员资料暂缺，建议结合剧情简介、预告与演员表进一步判断。"
+
+    audience = []
+    for genre in genres[:3]:
+        label = ADVICE_GENRE_PROFILES.get(genre, {}).get("audience")
+        if label and label not in audience:
+            audience.append(label)
+    for theme in themes[:2]:
+        audience.append(f"关注{theme}题材")
+    if score is not None and score >= 8.0:
+        audience.append("寻找高口碑作品")
+    if score is None or available < 2:
+        audience.append("愿意自行做功课选片")
+    audience = list(dict.fromkeys(audience))[:4]
+
+    runtime = advice_runtime_minutes(movie.get("runtime"))
+    tips = []
+    if runtime and runtime >= 150:
+        tips.append(f"片长约 {runtime} 分钟，建议预留完整时间并减少中途打断。")
+    if spread >= 2.5 or (score is not None and score < 6.5):
+        tips.append("评分分歧或整体口碑一般，建议先试看 15 分钟，确认节奏符合预期。")
+    if score is None or available < 2:
+        tips.append("有效评分来源较少，建议同时参考原站评价人数和近期短评。")
+    if any(genre in {"恐怖", "惊悚"} for genre in genres):
+        tips.append("包含惊悚或恐怖元素，建议选择精神放松、环境舒适的时间观看。")
+    if countries and not any(country_key(country) in {"china", "hongkong", "taiwan"} for country in countries):
+        tips.append("非华语作品可优先选择原声字幕版，以保留演员表演与声音细节。")
+    if not tips:
+        tips.append("建议选择不被打断的时间完整观看，更容易进入影片节奏。")
+
+    if any(genre in {"悬疑", "惊悚", "犯罪"} for genre in genres):
+        mood = "烧脑 / 紧张"
+    elif "喜剧" in genres:
+        mood = "轻松 / 下饭"
+    elif any(genre in {"动画", "家庭"} for genre in genres):
+        mood = "温暖 / 治愈"
+    elif "爱情" in genres:
+        mood = "情感 / 共鸣"
+    elif any(genre in {"科幻", "冒险", "奇幻", "动作"} for genre in genres):
+        mood = "视觉 / 冒险"
+    else:
+        mood = profile.get("mood", "沉浸 / 剧情")
+
+    if score is not None:
+        summary = f"这部{genre_text}影片在 {available} 个平台有有效评分，综合参考分 {score:.1f}/10。{verdict}。"
+    else:
+        summary = f"这部{genre_text}影片暂未形成有效综合分。{verdict}。"
+    if themes:
+        summary += f" 简介显示其涉及{theme_text}等题材。"
+
+    return {
+        "headline": headline,
+        "scoreLabel": score_label,
+        "summary": summary,
+        "mood": mood,
+        "reasons": [
+            {"label": "类型题材", "text": type_reason},
+            {"label": "口碑评价", "text": rating_reason},
+            {"label": "演员导演", "text": people_reason},
+        ],
+        "audience": audience,
+        "tips": tips[:3],
+        "basis": "基于类型、剧情简介、平台评分与演职员资料自动生成，仅供参考。",
+    }
+
+
 def aggregate_movie(imdb_id: str, query: str = "", refresh: bool = False) -> dict[str, Any]:
     key = f"detail:{imdb_id}"
     if not refresh:
@@ -1484,18 +1888,38 @@ def aggregate_movie(imdb_id: str, query: str = "", refresh: bool = False) -> dic
         year = str(localized["year"])
 
     candidates = title_candidates(base, localized, query)
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         futures = {
             "letterboxd": pool.submit(fetch_letterboxd, base, candidates),
             "rottentomatoes": pool.submit(fetch_rottentomatoes, base, candidates),
             "metacritic": pool.submit(fetch_metacritic, base, candidates),
         }
+        douban_review_future = pool.submit(fetch_douban_short_reviews, douban_source.get("url", ""))
         sources = {"douban": douban_source}
         for name, future in futures.items():
             try:
                 sources[name] = future.result()
             except Exception:
                 sources[name] = source_base({"letterboxd": "Letterboxd", "rottentomatoes": "烂番茄", "metacritic": "Metacritic"}[name])
+        try:
+            douban_reviews = douban_review_future.result()
+        except Exception:
+            douban_reviews = []
+
+    english_reviews = []
+    seen_english_reviews = set()
+    for name in ("letterboxd", "rottentomatoes", "metacritic"):
+        for review in (sources.get(name) or {}).get("shortReviews", []):
+            text = plain_text(review.get("text"))
+            dedupe_key = normalize(text)
+            if not text or dedupe_key in seen_english_reviews:
+                continue
+            english_reviews.append(review)
+            seen_english_reviews.add(dedupe_key)
+            if len(english_reviews) >= 12:
+                break
+        if len(english_reviews) >= 12:
+            break
 
     imdb = source_base("IMDb")
     imdb.update({
@@ -1508,6 +1932,7 @@ def aggregate_movie(imdb_id: str, query: str = "", refresh: bool = False) -> dic
     ratings = {"imdb": imdb, "douban": sources["douban"], "letterboxd": sources["letterboxd"], "metacritic": sources["metacritic"], "rottentomatoes": sources["rottentomatoes"]}
     posters = poster_candidates(imdb_id, localized.get("poster"), base.get("poster"))
 
+    composite = calculate_composite(ratings)
     movie = {
         **base,
         "localizedTitle": localized.get("title") or title,
@@ -1523,7 +1948,11 @@ def aggregate_movie(imdb_id: str, query: str = "", refresh: bool = False) -> dic
         "posterCandidates": posters,
         "backdropCandidates": image_candidates(base.get("backdrop"), f"https://images.metahub.space/background/medium/{imdb_id}/img"),
         "ratings": ratings,
-        "composite": calculate_composite(ratings),
+        "composite": composite,
+        "shortReviews": {
+            "zh": douban_reviews,
+            "en": english_reviews,
+        },
         "aggregatedAt": now_iso(),
     }
     cache_set(key, movie)

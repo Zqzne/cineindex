@@ -212,7 +212,7 @@
     .movie-facts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 20px; color: #d0d7e3; font-size: 12px; }
     .movie-facts span { display: inline-flex; align-items: center; gap: 6px; }
     .movie-facts span + span::before { content: "·"; margin-right: 8px; color: #66748c; }
-    .movie-synopsis { display: -webkit-box; overflow: hidden; max-width: 650px; margin: 20px 0 0; color: #acb7ca; font-size: 12px; line-height: 1.9; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+    .movie-synopsis { max-width: 650px; margin: 20px 0 0; color: #acb7ca; font-size: 12px; line-height: 1.9; overflow-wrap: anywhere; white-space: pre-wrap; }
     .credits { display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); }
     .credit-label { display: block; margin-bottom: 7px; color: #7f8ba1; font-size: 9px; font-weight: 750; letter-spacing: 1.4px; }
     .credit-value { color: #d4dbe7; font-size: 11px; line-height: 1.75; }
@@ -231,6 +231,70 @@
     .soft-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 10px; border: 1px solid #dfe3d8; border-radius: 9px; color: #5e6851; background: #f6f8f1; font-size: 10px; font-weight: 700; }
     .soft-button:hover { border-color: #becb91; background: #eef3df; }
     .soft-button .icon { width: 13px; height: 13px; }
+
+    .advice-panel {
+      position: relative; overflow: hidden; margin-top: 18px; padding: 28px;
+      border: 1px solid #dbe3c9; border-radius: 22px;
+      background:
+        radial-gradient(circle at 92% 0%, rgba(215,245,106,.25), transparent 20rem),
+        linear-gradient(135deg, #fbfcf7, #f2f6e9);
+    }
+    .advice-panel::after { content: ""; position: absolute; top: -36px; right: -36px; width: 150px; height: 150px; border: 1px solid rgba(124,145,67,.13); border-radius: 50%; pointer-events: none; }
+    .advice-head { position: relative; z-index: 1; display: flex; align-items: start; justify-content: space-between; gap: 24px; }
+    .advice-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: #71813c; font-size: 10px; font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase; }
+    .advice-kicker::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    .advice-title { margin: 0; font-size: 23px; letter-spacing: -.7px; }
+    .advice-summary { max-width: 760px; margin: 10px 0 0; color: #6f7864; font-size: 12px; line-height: 1.85; }
+    .advice-mood { flex: 0 0 auto; padding: 8px 12px; border: 1px solid #cfd9b8; border-radius: 999px; color: #5f7135; background: rgba(255,255,255,.7); font-size: 10px; font-weight: 750; }
+    .advice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 20px; }
+    .advice-reason { min-width: 0; padding: 17px; border: 1px solid rgba(219,227,201,.9); border-radius: 15px; background: rgba(255,255,255,.72); }
+    .advice-reason-label { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 9px; color: #53652f; font-size: 11px; font-weight: 800; }
+    .advice-reason-label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #9cbc31; box-shadow: 0 0 0 4px rgba(156,188,49,.12); }
+    .advice-reason p { margin: 0; color: #778071; font-size: 11px; line-height: 1.8; }
+    .advice-bottom { display: grid; grid-template-columns: .9fr 1.1fr; gap: 22px; margin-top: 18px; padding-top: 18px; border-top: 1px solid #dfe5d5; }
+    .advice-block-title { margin: 0 0 10px; color: #59664d; font-size: 11px; font-weight: 800; }
+    .advice-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .advice-tag { padding: 6px 9px; border: 1px solid #d7dfca; border-radius: 999px; color: #6a7759; background: rgba(255,255,255,.6); font-size: 10px; }
+    .advice-tip-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .advice-tip-list li { position: relative; padding-left: 15px; color: #778071; font-size: 11px; line-height: 1.7; }
+    .advice-tip-list li::before { content: ""; position: absolute; top: 7px; left: 0; width: 5px; height: 5px; border-radius: 50%; background: #b1c47c; }
+    .advice-disclaimer { margin-top: 16px; color: #98a08f; font-size: 9px; line-height: 1.6; }
+
+    .reviews-panel {
+      position: relative; overflow: hidden; margin-top: 18px; padding: 28px;
+      border: 1px solid #dbe3c9; border-radius: 22px;
+      background:
+        radial-gradient(circle at 92% 0%, rgba(215,245,106,.25), transparent 20rem),
+        linear-gradient(135deg, #fbfcf7, #f2f6e9);
+    }
+    .reviews-panel::after { content: ""; position: absolute; top: -36px; right: -36px; width: 150px; height: 150px; border: 1px solid rgba(124,145,67,.13); border-radius: 50%; pointer-events: none; }
+    .reviews-head { position: relative; z-index: 1; display: flex; align-items: start; justify-content: space-between; gap: 24px; }
+    .reviews-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: #71813c; font-size: 10px; font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase; }
+    .reviews-kicker::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    .reviews-title { margin: 0; font-size: 23px; letter-spacing: -.7px; }
+    .reviews-summary { max-width: 760px; margin: 10px 0 0; color: #6f7864; font-size: 12px; line-height: 1.85; }
+    .reviews-note { flex: 0 0 auto; padding: 8px 12px; border: 1px solid #cfd9b8; border-radius: 999px; color: #5f7135; background: rgba(255,255,255,.7); font-size: 10px; font-weight: 750; }
+    .reviews-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+    .review-card { display: flex; flex-direction: column; min-width: 0; padding: 19px; border: 1px solid rgba(219,227,201,.9); border-radius: 16px; background: rgba(255,255,255,.78); }
+    .review-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .review-lang { display: inline-flex; align-items: center; gap: 7px; color: #53652f; font-size: 11px; font-weight: 800; }
+    .review-lang::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #9cbc31; box-shadow: 0 0 0 4px rgba(156,188,49,.12); }
+    .review-source { color: #8a947d; font-size: 10px; font-weight: 700; }
+    .review-text { margin: 15px 0 0; color: #4f5948; font-size: 13px; line-height: 1.9; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .review-text::before { content: "“"; color: #a9bd75; font-size: 24px; line-height: 0; vertical-align: -.15em; }
+    .review-text::after { content: "”"; color: #a9bd75; font-size: 24px; line-height: 0; vertical-align: -.15em; }
+    .review-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 16px; color: #8b9481; font-size: 10px; }
+    .review-author { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .review-link { flex: 0 0 auto; color: #65784a; font-weight: 750; text-decoration: none; }
+    .review-link:hover { color: #3f5228; text-decoration: underline; }
+    .review-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 13px; padding-top: 12px; border-top: 1px solid rgba(219,227,201,.85); }
+    .review-position { color: #98a08f; font-size: 10px; font-variant-numeric: tabular-nums; }
+    .review-switch { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px solid #cfd9b8; border-radius: 999px; color: #5f7135; background: rgba(255,255,255,.86); font: inherit; font-size: 10px; font-weight: 800; cursor: pointer; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+    .review-switch:hover { border-color: #a9bb83; background: #fff; transform: translateY(-1px); }
+    .review-switch:focus-visible { outline: 3px solid rgba(156,188,49,.25); outline-offset: 2px; }
+    .review-switch .icon { width: 13px; height: 13px; }
+    .review-empty { display: grid; place-items: center; min-height: 132px; color: #98a08f; font-size: 11px; text-align: center; line-height: 1.8; }
+    .reviews-disclaimer { position: relative; z-index: 1; margin-top: 16px; color: #98a08f; font-size: 9px; line-height: 1.6; }
 
     .score-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; }
     .rating-card { --brand: #8c96a3; position: relative; overflow: hidden; min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: #fff; transition: transform .2s ease, box-shadow .2s ease; }
@@ -365,6 +429,7 @@
       .composite-verdict { text-align: left; }
       .composite-count { text-align: left; }
       .composite-actions { margin: 0; min-width: 175px; }
+      .advice-grid { grid-template-columns: 1fr; }
       .comparison-panel { grid-template-columns: 1fr; }
       .comparison-note { padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--line); }
       .method-grid { grid-template-columns: 1fr; }
@@ -404,7 +469,7 @@
       .movie-badge { padding: 4px 6px; font-size: 8px; }
       .movie-facts { gap: 5px 8px; margin-top: 12px; font-size: 9px; }
       .movie-facts span + span::before { margin-right: 3px; }
-      .movie-synopsis { display: none; }
+      .movie-synopsis { display: block; margin-top: 14px; font-size: 10px; line-height: 1.75; }
       .credits { grid-template-columns: 1fr; gap: 12px; margin-top: 14px; padding-top: 12px; }
       .credit-label { font-size: 8px; margin-bottom: 4px; }
       .credit-value { font-size: 9px; }
@@ -417,6 +482,20 @@
       .composite-verdict { font-size: 12px; }
       .composite-count { font-size: 9px; }
       .composite-actions { grid-column: 1 / -1; min-width: 0; }
+      .advice-panel { padding: 20px; border-radius: 19px; }
+      .advice-head { flex-direction: column; gap: 12px; }
+      .advice-title { font-size: 20px; }
+      .advice-summary { font-size: 11px; }
+      .advice-grid { margin-top: 16px; }
+      .advice-reason { padding: 15px; }
+      .advice-bottom { grid-template-columns: 1fr; gap: 17px; }
+      .reviews-panel { padding: 20px; border-radius: 19px; }
+      .reviews-head { flex-direction: column; gap: 12px; }
+      .reviews-title { font-size: 20px; }
+      .reviews-summary { font-size: 11px; }
+      .reviews-grid { grid-template-columns: 1fr; margin-top: 16px; }
+      .review-card { padding: 16px; }
+      .review-text { font-size: 12px; }
       .score-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .rating-card { padding: 16px; }
       .rating-value strong { font-size: 33px; }
@@ -617,6 +696,7 @@
       const rightIcon = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>`;
       let lastQuery = "";
       let currentMovie = null;
+      let reviewIndexes = { zh: 0, en: 0 };
       let searchTimer = null;
       let toastTimer = null;
       let requestSerial = 0;
@@ -936,7 +1016,75 @@
         return `<div class="comparison-panel"><div><h3 class="comparison-title">标准化评分对比</h3>${rows}</div><div class="comparison-note"><strong>为什么要折算？</strong><p>不同平台使用 5、10 或 100 分制。折算仅用于观察整体趋势；烂番茄是好评率，Metacritic 是影评人共识分，不能与原分完全等同。User score 和 Popcornmeter 仅作附加展示，不参与综合分折算。</p></div></div>`;
       }
 
+      function shortReviewList(value) {
+        const items = Array.isArray(value) ? value : value && typeof value === "object" ? [value] : [];
+        return items.filter(review => review && review.text);
+      }
+
+      function renderReviewCard(item, key, reviews, index) {
+        const review = reviews[index] || {};
+        const text = review.text || "";
+        const url = safeUrl(review.url);
+        const meta = [review.author, review.rating].filter(Boolean).join(" · ");
+        if (!text) {
+          return `<article class="review-card" data-review-lang="${key}"><div class="review-card-top"><span class="review-lang">${item.label}</span><span class="review-source">暂无</span></div><div class="review-empty">${item.empty}</div></article>`;
+        }
+        const controls = reviews.length > 1 ? `<div class="review-controls"><span class="review-position">${index + 1} / ${reviews.length}</span><button class="review-switch" type="button" data-review-switch="${key}" aria-label="切换到${item.label}的另一条评论"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>换一条</button></div>` : "";
+        return `<article class="review-card" data-review-lang="${key}">
+          <div class="review-card-top"><span class="review-lang">${item.label}</span><span class="review-source">${escapeHtml(review.source || "平台短评")}</span></div>
+          <p class="review-text" lang="${key === "zh" ? "zh-CN" : "en"}">${escapeHtml(text)}</p>
+          <div class="review-meta"><span class="review-author">${escapeHtml(meta || "平台用户")}</span>${url ? `<a class="review-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">查看原站 ↗</a>` : ""}</div>
+          ${controls}
+        </article>`;
+      }
+
+      function renderShortReviews(reviews) {
+        const items = [
+          { key: "zh", label: "中文短评", empty: "暂未获取到豆瓣短评" },
+          { key: "en", label: "English review", empty: "暂未获取到英文短评" },
+        ];
+        const cards = items.map(item => {
+          const list = shortReviewList(reviews?.[item.key]);
+          const index = list.length ? reviewIndexes[item.key] % list.length : 0;
+          reviewIndexes[item.key] = index;
+          return renderReviewCard(item, item.key, list, index);
+        }).join("");
+        return `<section class="reviews-panel" aria-labelledby="reviewsTitle">
+          <div class="reviews-head">
+            <div><div class="reviews-kicker">CineIndex 短评精选</div><h2 class="reviews-title" id="reviewsTitle">听听中英文观众怎么说</h2><p class="reviews-summary">中文短评来自豆瓣，英文短评从其他平台中选取；点击“换一条”可浏览更多短评，仅代表原作者观点。</p></div>
+            <span class="reviews-note">支持切换</span>
+          </div>
+          <div class="reviews-grid">${cards}</div>
+          <div class="reviews-disclaimer">短评摘自平台公开页面，可能包含剧透；查看原站可阅读完整上下文。</div>
+        </section>`;
+      }
+
+      function bindShortReviewSwitches(root) {
+        $$("[data-review-switch]", root).forEach(button => {
+          button.addEventListener("click", () => switchShortReview(button.dataset.reviewSwitch));
+        });
+      }
+
+      function switchShortReview(key) {
+        if (!currentMovie || !["zh", "en"].includes(key)) return;
+        const item = key === "zh"
+          ? { key, label: "中文短评", empty: "暂未获取到豆瓣短评" }
+          : { key, label: "English review", empty: "暂未获取到英文短评" };
+        const reviews = shortReviewList(currentMovie.shortReviews?.[key]);
+        if (reviews.length < 2) return;
+        reviewIndexes[key] = (reviewIndexes[key] + 1) % reviews.length;
+        const card = $(`[data-review-lang="${key}"]`, $("#movieContent"));
+        if (!card) return;
+        const template = document.createElement("template");
+        template.innerHTML = renderReviewCard(item, key, reviews, reviewIndexes[key]);
+        const nextCard = template.content.firstElementChild;
+        card.replaceWith(nextCard);
+        bindShortReviewSwitches(nextCard);
+        $(".review-switch", nextCard)?.focus({ preventScroll: true });
+      }
+
       function renderMovie(movie) {
+        reviewIndexes = { zh: 0, en: 0 };
         const composite = movie.composite || {};
         const score = composite.score;
         const ringDegrees = score === null || score === undefined ? 0 : Number(score) * 36;
@@ -973,6 +1121,7 @@
               <div class="composite-actions"><button class="soft-button" id="refreshMovie" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>刷新</button><button class="soft-button" id="copySummary" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>复制摘要</button></div>
             </aside>
           </article>
+          ${renderShortReviews(movie.shortReviews)}
           <div class="section-heading" style="margin-top:34px"><div><div class="section-kicker">Ratings overview</div><h2>各平台评分</h2></div><p>分数实时来自原站公开数据；缺失项会明确标注。</p></div>
           <div class="score-grid">${Object.keys(platformMeta).map(key => ratingCard(key, ratings[key] || { name: platformMeta[key].name, status: "error", message: "暂无数据" })).join("")}</div>
           ${renderComparison(ratings)}
@@ -982,6 +1131,7 @@
         $("#compositeInfo").addEventListener("click", openSources);
         $("#refreshMovie").addEventListener("click", () => loadMovie(movie.imdbId, lastQuery, { refresh: true }));
         $("#copySummary").addEventListener("click", () => copySummary(movie));
+        bindShortReviewSwitches($("#movieContent"));
         bindImageFallbacks($("#movieContent"));
         requestAnimationFrame(() => $$(".rating-track span, .bar-fill", $("#movieContent")).forEach(element => {
           const width = element.style.width;
