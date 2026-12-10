@@ -203,7 +203,7 @@ def fetch_douban_hot_movies() -> list[dict[str, Any]]:
         posters = poster_candidates(imdb_id, cover, match.get("poster"))
         movie = {
             "imdbId": imdb_id,
-            "title": plain_text(item.get("title")),
+            "title": re.sub(r"[\u200b-\u200d\ufeff]", "", plain_text(item.get("title"))),
             "originalTitle": plain_text(match.get("title") or detail.get("original_title")),
             "year": match.get("year") or item.get("year") or detail.get("year"),
             "imdbScore": None,
