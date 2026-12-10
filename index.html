@@ -359,6 +359,7 @@
     .featured-card p { margin: 0; color: #8a929d; font-size: 10px; }
     .featured-tag { display: inline-block; margin-top: 9px; padding: 4px 7px; border-radius: 5px; color: #77835b; background: #e9edde; font-size: 9px; }
     .featured-score { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 5px 8px; border: 1px solid rgba(255,255,255,.2); border-radius: 7px; color: #fff; background: rgba(12,20,34,.72); backdrop-filter: blur(5px); font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .featured-score.is-empty { color: #c8d0dc; font-weight: 650; }
     .featured-actions { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
     .featured-refresh { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; padding: 9px 13px; border: 1px solid #d7ddca; border-radius: 10px; color: #5d6b31; background: #f7f9f1; font-size: 11px; font-weight: 750; transition: border-color .2s ease, background .2s ease, transform .2s ease; }
     .featured-refresh:hover { border-color: #b8c78d; background: #eef3e3; transform: translateY(-1px); }
@@ -817,16 +818,20 @@
       }
 
       function renderFeatured(movies) {
-        $("#featuredGrid").innerHTML = movies.map(movie => `<button class="featured-card" type="button" data-imdb="${escapeHtml(movie.imdbId)}" data-title="${escapeHtml(movie.originalTitle)}">
-          <div class="featured-poster">
-            ${posterImage(movie, `${movie.title}海报`, 'loading="lazy"')}
-            ${Number.isFinite(Number(movie.imdbScore)) ? `<span class="featured-score">IMDb ${formatScore(movie.imdbScore, 10)}</span>` : ""}
-            <div class="featured-overlay"><span>查看评分</span>${rightIcon}</div>
-          </div>
-          <h3>${escapeHtml(movie.title)}</h3>
-          <p>${escapeHtml(movie.originalTitle)} · ${escapeHtml(movie.year)}</p>
-          <span class="featured-tag">${escapeHtml(movie.tag)}</span>
-        </button>`).join("");
+        $("#featuredGrid").innerHTML = movies.map(movie => {
+          const score = Number(movie.imdbScore);
+          const hasScore = movie.imdbScore !== null && movie.imdbScore !== "" && Number.isFinite(score) && score > 0;
+          return `<button class="featured-card" type="button" data-imdb="${escapeHtml(movie.imdbId)}" data-title="${escapeHtml(movie.originalTitle)}">
+            <div class="featured-poster">
+              ${posterImage(movie, `${movie.title}海报`, 'loading="lazy"')}
+              <span class="featured-score${hasScore ? "" : " is-empty"}">${hasScore ? `IMDb ${formatScore(score, 10)}` : "暂无 IMDb 评分"}</span>
+              <div class="featured-overlay"><span>查看评分</span>${rightIcon}</div>
+            </div>
+            <h3>${escapeHtml(movie.title)}</h3>
+            <p>${escapeHtml(movie.originalTitle)} · ${escapeHtml(movie.year)}</p>
+            <span class="featured-tag">${escapeHtml(movie.tag)}</span>
+          </button>`;
+        }).join("");
         featuredIds = movies.map(movie => movie.imdbId);
         $$("#featuredGrid .featured-card").forEach(card => card.addEventListener("click", () => loadMovie(card.dataset.imdb, card.dataset.title)));
         bindImageFallbacks($("#featuredGrid"));
