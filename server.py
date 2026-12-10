@@ -379,6 +379,24 @@ def person_keys(value: Any) -> set[str]:
     return title_keys(value)
 
 
+def person_names_match(left: Any, right: Any) -> bool:
+    """Match common metadata variants such as an omitted middle name/initial."""
+    if person_keys(left) & person_keys(right):
+        return True
+    left_parts = [part for part in re.split(r"\s+", plain_text(left)) if part]
+    right_parts = [part for part in re.split(r"\s+", plain_text(right)) if part]
+    if len(left_parts) < 2 or len(right_parts) < 2:
+        return False
+    if normalize(left_parts[-1]) != normalize(right_parts[-1]):
+        return False
+    left_first = normalize(left_parts[0])
+    right_first = normalize(right_parts[0])
+    return left_first == right_first or (
+        min(len(left_first), len(right_first)) == 1
+        and left_first[0] == right_first[0]
+    )
+
+
 COUNTRY_ALIASES = {
     "中国": "china", "中国大陆": "china", "内地": "china",
     "中国香港": "hongkong", "香港": "hongkong", "hongkong": "hongkong",
@@ -495,9 +513,11 @@ def title_matches(candidate: str, actual: str, year: int | None) -> bool:
 
 
 def directors_match(base: dict[str, Any], movie: dict[str, Any]) -> bool:
-    base_directors = {normalize(name) for name in base.get("director", []) if normalize(name)}
-    page_directors = {normalize(name) for name in director_names(movie) if normalize(name)}
-    return bool(base_directors & page_directors)
+    return any(
+        person_names_match(base_name, page_name)
+        for base_name in base.get("director", [])
+        for page_name in director_names(movie)
+    )
 
 
 def page_identity_matches(base: dict[str, Any], movie: dict[str, Any]) -> bool:
@@ -505,7 +525,7 @@ def page_identity_matches(base: dict[str, Any], movie: dict[str, Any]) -> bool:
     base_directors = {key for name in base.get("director", []) for key in person_keys(name)}
     page_directors = {key for name in director_names(movie) for key in person_keys(name)}
     if base_directors and page_directors:
-        return bool(base_directors & page_directors)
+        return bool(base_directors & page_directors) or directors_match(base, movie)
     base_cast = {key for name in base.get("cast", []) for key in person_keys(name)}
     page_cast = {key for name in person_names(movie, "actor") for key in person_keys(name)}
     if base_cast and page_cast:
@@ -615,12 +635,50 @@ def search_movies(query: str, year: int | None = None) -> dict[str, Any]:
     return payload
 
 
+def fetch_imdb_rating_fallback(imdb_id: str) -> float | None:
+    """Fill Cinemeta's rating gaps without substituting another platform's score."""
+    key = f"imdb-rating-fallback:{imdb_id}"
+    cached = cache_get(key)
+    if cached is not None:
+        return cached
+
+    score = None
+    try:
+        rows = json.loads((ROOT / "imdb_rating_overrides.json").read_text(encoding="utf-8"))
+        row = next((item for item in rows if str(item.get("imdbId", "")).lower() == imdb_id.lower()), {})
+        verified_at = datetime.strptime(str(row.get("verifiedAt", "")), "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        if (datetime.now(timezone.utc) - verified_at).days <= 30:
+            score = as_float(row.get("score"))
+            if score is not None and score > 10:
+                score = None
+    except (OSError, ValueError, TypeError):
+        pass
+
+    if score is None:
+        try:
+            document = request_text(f"https://www.imdb.com/title/{imdb_id}/", referer="https://www.imdb.com/", timeout=12)
+            movies = find_jsonld_movies(document)
+            for movie in movies:
+                aggregate = movie.get("aggregateRating") or {}
+                value = as_float(aggregate.get("ratingValue"))
+                if value is not None and value <= 10:
+                    score = value
+                    break
+        except Exception:
+            pass
+
+    cache_set(key, score, ttl=6 * 60 * 60)
+    return score
+
+
 def fetch_cinemeta(imdb_id: str) -> dict[str, Any]:
     url = f"https://v3-cinemeta.strem.io/meta/movie/{imdb_id}.json"
     meta = request_json(url, timeout=14).get("meta", {})
     if not meta:
         raise ValueError("Cinemeta 未返回影片资料")
     rating = as_float(meta.get("imdbRating"))
+    if rating is None:
+        rating = fetch_imdb_rating_fallback(imdb_id)
     return {
         "imdbId": imdb_id,
         "title": plain_text(meta.get("name")),
@@ -1583,7 +1641,11 @@ def fetch_rottentomatoes(base: dict[str, Any], candidates: list[str]) -> dict[st
             actual_title = plain_text(movie.get("name"))
             if actual_title and not title_matches(candidates[0], actual_title, page_year):
                 page_directors = director_names(movie)
-                if not any(normalize(a) == normalize(b) for a in page_directors for b in base.get("director", [])):
+                if not any(
+                    person_names_match(a, b)
+                    for a in page_directors
+                    for b in base.get("director", [])
+                ):
                     continue
             aggregate = rating_aggregate(movie) or {}
             source["shortReviews"] = parse_rottentomatoes_short_reviews(document, url)
