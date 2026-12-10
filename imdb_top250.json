@@ -1,0 +1,2252 @@
+[
+  {
+    "imdbId": "tt0111161",
+    "title": "肖申克的救赎",
+    "originalTitle": "The Shawshank Redemption",
+    "year": 1994,
+    "imdbScore": 9.3,
+    "tag": "IMDb Top 250 #1",
+    "rank": 1
+  },
+  {
+    "imdbId": "tt0068646",
+    "title": "教父",
+    "originalTitle": "The Godfather",
+    "year": 1972,
+    "imdbScore": 9.2,
+    "tag": "IMDb Top 250 #2",
+    "rank": 2
+  },
+  {
+    "imdbId": "tt0468569",
+    "title": "蝙蝠侠：黑暗骑士",
+    "originalTitle": "The Dark Knight",
+    "year": 2008,
+    "imdbScore": 9.1,
+    "tag": "IMDb Top 250 #3",
+    "rank": 3
+  },
+  {
+    "imdbId": "tt0071562",
+    "title": "教父2",
+    "originalTitle": "The Godfather Part II",
+    "year": 1974,
+    "imdbScore": 9,
+    "tag": "IMDb Top 250 #4",
+    "rank": 4
+  },
+  {
+    "imdbId": "tt0050083",
+    "title": "十二怒汉",
+    "originalTitle": "12 Angry Men",
+    "year": 1957,
+    "imdbScore": 9,
+    "tag": "IMDb Top 250 #5",
+    "rank": 5
+  },
+  {
+    "imdbId": "tt0167260",
+    "title": "指环王：王者归来",
+    "originalTitle": "The Lord of the Rings: The Return of the King",
+    "year": 2003,
+    "imdbScore": 9,
+    "tag": "IMDb Top 250 #6",
+    "rank": 6
+  },
+  {
+    "imdbId": "tt0108052",
+    "title": "辛德勒的名单",
+    "originalTitle": "Schindler's List",
+    "year": 1993,
+    "imdbScore": 9,
+    "tag": "IMDb Top 250 #7",
+    "rank": 7
+  },
+  {
+    "imdbId": "tt0120737",
+    "title": "指环王：护戒使者",
+    "originalTitle": "The Lord of the Rings: The Fellowship of the Ring",
+    "year": 2001,
+    "imdbScore": 8.9,
+    "tag": "IMDb Top 250 #8",
+    "rank": 8
+  },
+  {
+    "imdbId": "tt0110912",
+    "title": "低俗小说",
+    "originalTitle": "Pulp Fiction",
+    "year": 1994,
+    "imdbScore": 8.8,
+    "tag": "IMDb Top 250 #9",
+    "rank": 9
+  },
+  {
+    "imdbId": "tt0060196",
+    "title": "黃昏三鑣客",
+    "originalTitle": "The Good, the Bad and the Ugly",
+    "year": 1966,
+    "imdbScore": 8.8,
+    "tag": "IMDb Top 250 #10",
+    "rank": 10
+  },
+  {
+    "imdbId": "tt0167261",
+    "title": "指环王：双塔奇兵",
+    "originalTitle": "The Lord of the Rings: The Two Towers",
+    "year": 2002,
+    "imdbScore": 8.8,
+    "tag": "IMDb Top 250 #11",
+    "rank": 11
+  },
+  {
+    "imdbId": "tt0109830",
+    "title": "阿甘正传",
+    "originalTitle": "Forrest Gump",
+    "year": 1994,
+    "imdbScore": 8.8,
+    "tag": "IMDb Top 250 #12",
+    "rank": 12
+  },
+  {
+    "imdbId": "tt0137523",
+    "title": "搏击俱乐部",
+    "originalTitle": "Fight Club",
+    "year": 1999,
+    "imdbScore": 8.8,
+    "tag": "IMDb Top 250 #13",
+    "rank": 13
+  },
+  {
+    "imdbId": "tt1375666",
+    "title": "盗梦空间",
+    "originalTitle": "Inception",
+    "year": 2010,
+    "imdbScore": 8.8,
+    "tag": "IMDb Top 250 #14",
+    "rank": 14
+  },
+  {
+    "imdbId": "tt0080684",
+    "title": "星球大战V：帝国反击战",
+    "originalTitle": "Star Wars: Episode V - The Empire Strikes Back",
+    "year": 1980,
+    "imdbScore": 8.7,
+    "tag": "IMDb Top 250 #15",
+    "rank": 15
+  },
+  {
+    "imdbId": "tt0133093",
+    "title": "黑客帝国",
+    "originalTitle": "The Matrix",
+    "year": 1999,
+    "imdbScore": 8.7,
+    "tag": "IMDb Top 250 #16",
+    "rank": 16
+  },
+  {
+    "imdbId": "tt0816692",
+    "title": "星际穿越",
+    "originalTitle": "Interstellar",
+    "year": 2014,
+    "imdbScore": 8.7,
+    "tag": "IMDb Top 250 #17",
+    "rank": 17
+  },
+  {
+    "imdbId": "tt0099685",
+    "title": "盜亦有道",
+    "originalTitle": "GoodFellas",
+    "year": 1990,
+    "imdbScore": 8.7,
+    "tag": "IMDb Top 250 #18",
+    "rank": 18
+  },
+  {
+    "imdbId": "tt0073486",
+    "title": "飞越疯人院",
+    "originalTitle": "One Flew Over the Cuckoo's Nest",
+    "year": 1975,
+    "imdbScore": 8.6,
+    "tag": "IMDb Top 250 #19",
+    "rank": 19
+  },
+  {
+    "imdbId": "tt0114369",
+    "title": "七宗罪",
+    "originalTitle": "Seven",
+    "year": 1995,
+    "imdbScore": 8.6,
+    "tag": "IMDb Top 250 #20",
+    "rank": 20
+  },
+  {
+    "imdbId": "tt0038650",
+    "title": "风云人物",
+    "originalTitle": "It's a Wonderful Life",
+    "year": 1946,
+    "imdbScore": 8.6,
+    "tag": "IMDb Top 250 #21",
+    "rank": 21
+  },
+  {
+    "imdbId": "tt0102926",
+    "title": "沉默的羔羊",
+    "originalTitle": "The Silence of the Lambs",
+    "year": 1991,
+    "imdbScore": 8.6,
+    "tag": "IMDb Top 250 #22",
+    "rank": 22
+  },
+  {
+    "imdbId": "tt0120815",
+    "title": "拯救大兵瑞恩",
+    "originalTitle": "Saving Private Ryan",
+    "year": 1998,
+    "imdbScore": 8.6,
+    "tag": "IMDb Top 250 #23",
+    "rank": 23
+  },
+  {
+    "imdbId": "tt0047478",
+    "title": "七武士",
+    "originalTitle": "Seven Samurai",
+    "year": 1954,
+    "imdbScore": 8.6,
+    "tag": "IMDb Top 250 #24",
+    "rank": 24
+  },
+  {
+    "imdbId": "tt0120689",
+    "title": "绿里奇迹",
+    "originalTitle": "The Green Mile",
+    "year": 1999,
+    "imdbScore": 8.6,
+    "tag": "IMDb Top 250 #25",
+    "rank": 25
+  },
+  {
+    "imdbId": "tt0317248",
+    "title": "无法无天",
+    "originalTitle": "City of God",
+    "year": 2002,
+    "imdbScore": 8.6,
+    "tag": "IMDb Top 250 #26",
+    "rank": 26
+  },
+  {
+    "imdbId": "tt0118799",
+    "title": "美麗人生",
+    "originalTitle": "Life Is Beautiful",
+    "year": 1997,
+    "imdbScore": 8.6,
+    "tag": "IMDb Top 250 #27",
+    "rank": 27
+  },
+  {
+    "imdbId": "tt0103064",
+    "title": "终结者2：审判日",
+    "originalTitle": "Terminator 2: Judgment Day",
+    "year": 1991,
+    "imdbScore": 8.6,
+    "tag": "IMDb Top 250 #28",
+    "rank": 28
+  },
+  {
+    "imdbId": "tt0088763",
+    "title": "回到未来",
+    "originalTitle": "Back to the Future",
+    "year": 1985,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #29",
+    "rank": 29
+  },
+  {
+    "imdbId": "tt0076759",
+    "title": "星際大戰四部曲：曙光乍現",
+    "originalTitle": "Star Wars: Episode IV - A New Hope",
+    "year": 1977,
+    "imdbScore": 8.6,
+    "tag": "IMDb Top 250 #30",
+    "rank": 30
+  },
+  {
+    "imdbId": "tt6019206",
+    "title": "標殺令：終極血腥版",
+    "originalTitle": "Kill Bill: The Whole Bloody Affair",
+    "year": 2004,
+    "imdbScore": 8.7,
+    "tag": "IMDb Top 250 #31",
+    "rank": 31
+  },
+  {
+    "imdbId": "tt0245429",
+    "title": "千与千寻",
+    "originalTitle": "Spirited Away",
+    "year": 2001,
+    "imdbScore": 8.6,
+    "tag": "IMDb Top 250 #32",
+    "rank": 32
+  },
+  {
+    "imdbId": "tt0172495",
+    "title": "角斗士",
+    "originalTitle": "Gladiator",
+    "year": 2000,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #33",
+    "rank": 33
+  },
+  {
+    "imdbId": "tt0253474",
+    "title": "钢琴家",
+    "originalTitle": "The Pianist",
+    "year": 2002,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #34",
+    "rank": 34
+  },
+  {
+    "imdbId": "tt6751668",
+    "title": "寄生虫",
+    "originalTitle": "Parasite",
+    "year": 2019,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #35",
+    "rank": 35
+  },
+  {
+    "imdbId": "tt0095327",
+    "title": "萤火虫之墓",
+    "originalTitle": "Grave of the Fireflies",
+    "year": 1988,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #36",
+    "rank": 36
+  },
+  {
+    "imdbId": "tt0054215",
+    "title": "惊魂记",
+    "originalTitle": "Psycho",
+    "year": 1960,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #37",
+    "rank": 37
+  },
+  {
+    "imdbId": "tt0056058",
+    "title": "切腹",
+    "originalTitle": "Harakiri",
+    "year": 1962,
+    "imdbScore": 8.6,
+    "tag": "IMDb Top 250 #38",
+    "rank": 38
+  },
+  {
+    "imdbId": "tt0110357",
+    "title": "狮子王",
+    "originalTitle": "The Lion King",
+    "year": 1994,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #39",
+    "rank": 39
+  },
+  {
+    "imdbId": "tt0407887",
+    "title": "无间道风云",
+    "originalTitle": "The Departed",
+    "year": 2006,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #40",
+    "rank": 40
+  },
+  {
+    "imdbId": "tt2582802",
+    "title": "爆裂鼓手",
+    "originalTitle": "Whiplash",
+    "year": 2014,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #41",
+    "rank": 41
+  },
+  {
+    "imdbId": "tt0482571",
+    "title": "致命魔术",
+    "originalTitle": "The Prestige",
+    "year": 2006,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #42",
+    "rank": 42
+  },
+  {
+    "imdbId": "tt0120586",
+    "title": "野兽良民",
+    "originalTitle": "American History X",
+    "year": 1998,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #43",
+    "rank": 43
+  },
+  {
+    "imdbId": "tt0110413",
+    "title": "这个杀手不太冷",
+    "originalTitle": "Léon: The Professional",
+    "year": 1994,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #44",
+    "rank": 44
+  },
+  {
+    "imdbId": "tt9362722",
+    "title": "蜘蛛侠：纵横宇宙（上）",
+    "originalTitle": "Spider-Man: Across the Spider-Verse",
+    "year": 2023,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #45",
+    "rank": 45
+  },
+  {
+    "imdbId": "tt0095765",
+    "title": "天堂电影院",
+    "originalTitle": "Cinema Paradiso",
+    "year": 1988,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #46",
+    "rank": 46
+  },
+  {
+    "imdbId": "tt0034583",
+    "title": "卡萨布兰卡",
+    "originalTitle": "Casablanca",
+    "year": 1942,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #47",
+    "rank": 47
+  },
+  {
+    "imdbId": "tt1675434",
+    "title": "无法触碰",
+    "originalTitle": "The Intouchables",
+    "year": 2011,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #48",
+    "rank": 48
+  },
+  {
+    "imdbId": "tt0114814",
+    "title": "非常嫌疑犯",
+    "originalTitle": "The Usual Suspects",
+    "year": 1995,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #49",
+    "rank": 49
+  },
+  {
+    "imdbId": "tt1853728",
+    "title": "被解放的姜戈",
+    "originalTitle": "Django Unchained",
+    "year": 2012,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #50",
+    "rank": 50
+  },
+  {
+    "imdbId": "tt0078748",
+    "title": "异形",
+    "originalTitle": "Alien",
+    "year": 1979,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #51",
+    "rank": 51
+  },
+  {
+    "imdbId": "tt0047396",
+    "title": "后窗",
+    "originalTitle": "Rear Window",
+    "year": 1954,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #52",
+    "rank": 52
+  },
+  {
+    "imdbId": "tt0027977",
+    "title": "摩登時代",
+    "originalTitle": "Modern Times",
+    "year": 1936,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #53",
+    "rank": 53
+  },
+  {
+    "imdbId": "tt0064116",
+    "title": "西部往事",
+    "originalTitle": "Once Upon a Time in the West",
+    "year": 1968,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #54",
+    "rank": 54
+  },
+  {
+    "imdbId": "tt0021749",
+    "title": "城市之光",
+    "originalTitle": "City Lights",
+    "year": 1931,
+    "imdbScore": 8.5,
+    "tag": "IMDb Top 250 #55",
+    "rank": 55
+  },
+  {
+    "imdbId": "tt0910970",
+    "title": "机器人瓦力",
+    "originalTitle": "WALL·E",
+    "year": 2008,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #56",
+    "rank": 56
+  },
+  {
+    "imdbId": "tt0078788",
+    "title": "现代启示录",
+    "originalTitle": "Apocalypse Now",
+    "year": 1979,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #57",
+    "rank": 57
+  },
+  {
+    "imdbId": "tt0209144",
+    "title": "记忆碎片",
+    "originalTitle": "Memento",
+    "year": 2000,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #58",
+    "rank": 58
+  },
+  {
+    "imdbId": "tt4154756",
+    "title": "复仇者联盟3：无限战争",
+    "originalTitle": "Avengers: Infinity War",
+    "year": 2018,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #59",
+    "rank": 59
+  },
+  {
+    "imdbId": "tt15239678",
+    "title": "沙丘2",
+    "originalTitle": "Dune: Part Two",
+    "year": 2024,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #60",
+    "rank": 60
+  },
+  {
+    "imdbId": "tt0082971",
+    "title": "夺宝奇兵",
+    "originalTitle": "Raiders of the Lost Ark",
+    "year": 1981,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #61",
+    "rank": 61
+  },
+  {
+    "imdbId": "tt4633694",
+    "title": "蜘蛛人：新宇宙",
+    "originalTitle": "Spider-Man: Into the Spider-Verse",
+    "year": 2018,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #62",
+    "rank": 62
+  },
+  {
+    "imdbId": "tt0405094",
+    "title": "窃听风暴",
+    "originalTitle": "The Lives of Others",
+    "year": 2006,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #63",
+    "rank": 63
+  },
+  {
+    "imdbId": "tt0043014",
+    "title": "日落大道",
+    "originalTitle": "Sunset Boulevard",
+    "year": 1950,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #64",
+    "rank": 64
+  },
+  {
+    "imdbId": "tt0051201",
+    "title": "控方证人",
+    "originalTitle": "Witness for the Prosecution",
+    "year": 1957,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #65",
+    "rank": 65
+  },
+  {
+    "imdbId": "tt0050825",
+    "title": "光荣之路",
+    "originalTitle": "Paths of Glory",
+    "year": 1957,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #66",
+    "rank": 66
+  },
+  {
+    "imdbId": "tt0081505",
+    "title": "闪灵",
+    "originalTitle": "The Shining",
+    "year": 1980,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #67",
+    "rank": 67
+  },
+  {
+    "imdbId": "tt0032553",
+    "title": "大独裁者",
+    "originalTitle": "The Great Dictator",
+    "year": 1940,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #68",
+    "rank": 68
+  },
+  {
+    "imdbId": "tt0361748",
+    "title": "无良杂牌军",
+    "originalTitle": "Inglourious Basterds",
+    "year": 2009,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #69",
+    "rank": 69
+  },
+  {
+    "imdbId": "tt0090605",
+    "title": "异形2",
+    "originalTitle": "Aliens",
+    "year": 1986,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #70",
+    "rank": 70
+  },
+  {
+    "imdbId": "tt23849204",
+    "title": "第12次失敗",
+    "originalTitle": "12th Fail",
+    "year": 2023,
+    "imdbScore": 8.7,
+    "tag": "IMDb Top 250 #71",
+    "rank": 71
+  },
+  {
+    "imdbId": "tt0057565",
+    "title": "天國與地獄",
+    "originalTitle": "High and Low",
+    "year": 1963,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #72",
+    "rank": 72
+  },
+  {
+    "imdbId": "tt4154796",
+    "title": "复仇者联盟4",
+    "originalTitle": "Avengers: Endgame",
+    "year": 2019,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #73",
+    "rank": 73
+  },
+  {
+    "imdbId": "tt0119217",
+    "title": "心灵捕手",
+    "originalTitle": "Good Will Hunting",
+    "year": 1997,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #74",
+    "rank": 74
+  },
+  {
+    "imdbId": "tt1345836",
+    "title": "蝙蝠侠：黑暗骑士崛起",
+    "originalTitle": "The Dark Knight Rises",
+    "year": 2012,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #75",
+    "rank": 75
+  },
+  {
+    "imdbId": "tt2380307",
+    "title": "寻梦环游记",
+    "originalTitle": "Coco",
+    "year": 2017,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #76",
+    "rank": 76
+  },
+  {
+    "imdbId": "tt0086879",
+    "title": "莫扎特传",
+    "originalTitle": "Amadeus",
+    "year": 1984,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #77",
+    "rank": 77
+  },
+  {
+    "imdbId": "tt0114709",
+    "title": "玩具总动员",
+    "originalTitle": "Toy Story",
+    "year": 1995,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #78",
+    "rank": 78
+  },
+  {
+    "imdbId": "tt5311514",
+    "title": "你的名字。",
+    "originalTitle": "Your Name.",
+    "year": 2016,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #79",
+    "rank": 79
+  },
+  {
+    "imdbId": "tt0082096",
+    "title": "從海底出擊",
+    "originalTitle": "Das Boot",
+    "year": 1981,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #80",
+    "rank": 80
+  },
+  {
+    "imdbId": "tt0112573",
+    "title": "勇敢的心",
+    "originalTitle": "Braveheart",
+    "year": 1995,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #81",
+    "rank": 81
+  },
+  {
+    "imdbId": "tt0119698",
+    "title": "幽灵公主",
+    "originalTitle": "Princess Mononoke",
+    "year": 1997,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #82",
+    "rank": 82
+  },
+  {
+    "imdbId": "tt0364569",
+    "title": "老男孩",
+    "originalTitle": "Oldboy",
+    "year": 2003,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #83",
+    "rank": 83
+  },
+  {
+    "imdbId": "tt1187043",
+    "title": "三個傻瓜",
+    "originalTitle": "3 Idiots",
+    "year": 2009,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #84",
+    "rank": 84
+  },
+  {
+    "imdbId": "tt0057012",
+    "title": "奇爱博士",
+    "originalTitle": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+    "year": 1964,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #85",
+    "rank": 85
+  },
+  {
+    "imdbId": "tt0169547",
+    "title": "美国丽人",
+    "originalTitle": "American Beauty",
+    "year": 1999,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #86",
+    "rank": 86
+  },
+  {
+    "imdbId": "tt8267604",
+    "title": "我想有個家",
+    "originalTitle": "Capernaum",
+    "year": 2018,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #87",
+    "rank": 87
+  },
+  {
+    "imdbId": "tt0045152",
+    "title": "雨中曲",
+    "originalTitle": "Singin' in the Rain",
+    "year": 1952,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #88",
+    "rank": 88
+  },
+  {
+    "imdbId": "tt7286456",
+    "title": "小丑",
+    "originalTitle": "Joker",
+    "year": 2019,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #89",
+    "rank": 89
+  },
+  {
+    "imdbId": "tt0087843",
+    "title": "美国往事",
+    "originalTitle": "Once Upon a Time in America",
+    "year": 1984,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #90",
+    "rank": 90
+  },
+  {
+    "imdbId": "tt0435761",
+    "title": "玩具总动员3",
+    "originalTitle": "Toy Story 3",
+    "year": 2010,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #91",
+    "rank": 91
+  },
+  {
+    "imdbId": "tt0086190",
+    "title": "星球大战VI：绝地归来",
+    "originalTitle": "Star Wars: Episode VI - Return of the Jedi",
+    "year": 1983,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #92",
+    "rank": 92
+  },
+  {
+    "imdbId": "tt0091251",
+    "title": "見證",
+    "originalTitle": "Come and See",
+    "year": 1985,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #93",
+    "rank": 93
+  },
+  {
+    "imdbId": "tt0180093",
+    "title": "迷上瘾",
+    "originalTitle": "Requiem for a Dream",
+    "year": 2000,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #94",
+    "rank": 94
+  },
+  {
+    "imdbId": "tt0044741",
+    "title": "生之欲",
+    "originalTitle": "Ikiru",
+    "year": 1952,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #95",
+    "rank": 95
+  },
+  {
+    "imdbId": "tt2106476",
+    "title": "捕猎",
+    "originalTitle": "The Hunt",
+    "year": 2012,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #96",
+    "rank": 96
+  },
+  {
+    "imdbId": "tt1255953",
+    "title": "烈火焚身",
+    "originalTitle": "Incendies",
+    "year": 2010,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #97",
+    "rank": 97
+  },
+  {
+    "imdbId": "tt0338013",
+    "title": "美丽心灵的永恒阳光",
+    "originalTitle": "Eternal Sunshine of the Spotless Mind",
+    "year": 2004,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #98",
+    "rank": 98
+  },
+  {
+    "imdbId": "tt0053604",
+    "title": "桃色公寓",
+    "originalTitle": "The Apartment",
+    "year": 1960,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #99",
+    "rank": 99
+  },
+  {
+    "imdbId": "tt0056172",
+    "title": "阿拉伯的劳伦斯",
+    "originalTitle": "Lawrence of Arabia",
+    "year": 1962,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #100",
+    "rank": 100
+  },
+  {
+    "imdbId": "tt0113277",
+    "title": "盜火線",
+    "originalTitle": "Heat",
+    "year": 1995,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #101",
+    "rank": 101
+  },
+  {
+    "imdbId": "tt0086250",
+    "title": "疤面煞星",
+    "originalTitle": "Scarface",
+    "year": 1983,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #102",
+    "rank": 102
+  },
+  {
+    "imdbId": "tt0105236",
+    "title": "落水狗",
+    "originalTitle": "Reservoir Dogs",
+    "year": 1992,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #103",
+    "rank": 103
+  },
+  {
+    "imdbId": "tt0062622",
+    "title": "2001太空漫游",
+    "originalTitle": "2001: A Space Odyssey",
+    "year": 1968,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #104",
+    "rank": 104
+  },
+  {
+    "imdbId": "tt1049413",
+    "title": "飞屋环游记",
+    "originalTitle": "Up",
+    "year": 2009,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #105",
+    "rank": 105
+  },
+  {
+    "imdbId": "tt0036775",
+    "title": "双重赔偿",
+    "originalTitle": "Double Indemnity",
+    "year": 1944,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #106",
+    "rank": 106
+  },
+  {
+    "imdbId": "tt0986264",
+    "title": "地球上的星星",
+    "originalTitle": "Like Stars on Earth",
+    "year": 2007,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #107",
+    "rank": 107
+  },
+  {
+    "imdbId": "tt0053125",
+    "title": "西北偏北",
+    "originalTitle": "North by Northwest",
+    "year": 1959,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #108",
+    "rank": 108
+  },
+  {
+    "imdbId": "tt0093058",
+    "title": "全金属外壳",
+    "originalTitle": "Full Metal Jacket",
+    "year": 1987,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #109",
+    "rank": 109
+  },
+  {
+    "imdbId": "tt0022100",
+    "title": "M就是凶手",
+    "originalTitle": "M",
+    "year": 1931,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #110",
+    "rank": 110
+  },
+  {
+    "imdbId": "tt1832382",
+    "title": "纳德和西敏：一次别离",
+    "originalTitle": "A Separation",
+    "year": 2011,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #111",
+    "rank": 111
+  },
+  {
+    "imdbId": "tt0211915",
+    "title": "天使艾米丽",
+    "originalTitle": "Amélie",
+    "year": 2001,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #112",
+    "rank": 112
+  },
+  {
+    "imdbId": "tt0052357",
+    "title": "迷魂记",
+    "originalTitle": "Vertigo",
+    "year": 1958,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #113",
+    "rank": 113
+  },
+  {
+    "imdbId": "tt0033467",
+    "title": "公民凯恩",
+    "originalTitle": "Citizen Kane",
+    "year": 1941,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #114",
+    "rank": 114
+  },
+  {
+    "imdbId": "tt0095016",
+    "title": "虎胆龙威",
+    "originalTitle": "Die Hard",
+    "year": 1988,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #115",
+    "rank": 115
+  },
+  {
+    "imdbId": "tt0056592",
+    "title": "怪屋疑雲",
+    "originalTitle": "To Kill a Mockingbird",
+    "year": 1962,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #116",
+    "rank": 116
+  },
+  {
+    "imdbId": "tt0097576",
+    "title": "圣战奇兵",
+    "originalTitle": "Indiana Jones and the Last Crusade",
+    "year": 1989,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #117",
+    "rank": 117
+  },
+  {
+    "imdbId": "tt0070735",
+    "title": "老千計狀元才",
+    "originalTitle": "The Sting",
+    "year": 1973,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #118",
+    "rank": 118
+  },
+  {
+    "imdbId": "tt31514146",
+    "title": "7天",
+    "originalTitle": "I Swear",
+    "year": 2025,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #119",
+    "rank": 119
+  },
+  {
+    "imdbId": "tt0066921",
+    "title": "发条橙",
+    "originalTitle": "A Clockwork Orange",
+    "year": 1971,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #120",
+    "rank": 120
+  },
+  {
+    "imdbId": "tt0017136",
+    "title": "大都会",
+    "originalTitle": "Metropolis",
+    "year": 1927,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #121",
+    "rank": 121
+  },
+  {
+    "imdbId": "tt8579674",
+    "title": "1917",
+    "originalTitle": "1917",
+    "year": 2019,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #122",
+    "rank": 122
+  },
+  {
+    "imdbId": "tt33175825",
+    "title": "进击的巨人 完结篇 THE LAST ATTACK",
+    "originalTitle": "Attack on Titan: The Last Attack",
+    "year": 2024,
+    "imdbScore": 9,
+    "tag": "IMDb Top 250 #123",
+    "rank": 123
+  },
+  {
+    "imdbId": "tt0208092",
+    "title": "偷拐抢骗",
+    "originalTitle": "Snatch",
+    "year": 2000,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #124",
+    "rank": 124
+  },
+  {
+    "imdbId": "tt0993846",
+    "title": "華爾街狼人",
+    "originalTitle": "The Wolf of Wall Street",
+    "year": 2013,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #125",
+    "rank": 125
+  },
+  {
+    "imdbId": "tt0120382",
+    "title": "楚门的世界",
+    "originalTitle": "The Truman Show",
+    "year": 1998,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #126",
+    "rank": 126
+  },
+  {
+    "imdbId": "tt0363163",
+    "title": "帝国的毁灭",
+    "originalTitle": "Downfall",
+    "year": 2004,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #127",
+    "rank": 127
+  },
+  {
+    "imdbId": "tt0119488",
+    "title": "洛城机密",
+    "originalTitle": "L.A. Confidential",
+    "year": 1997,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #128",
+    "rank": 128
+  },
+  {
+    "imdbId": "tt5074352",
+    "title": "我和我的冠軍女兒",
+    "originalTitle": "Dangal",
+    "year": 2016,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #129",
+    "rank": 129
+  },
+  {
+    "imdbId": "tt1130884",
+    "title": "禁闭岛",
+    "originalTitle": "Shutter Island",
+    "year": 2010,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #130",
+    "rank": 130
+  },
+  {
+    "imdbId": "tt6966692",
+    "title": "绿皮书",
+    "originalTitle": "Green Book",
+    "year": 2018,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #131",
+    "rank": 131
+  },
+  {
+    "imdbId": "tt0040522",
+    "title": "偷自行车的人",
+    "originalTitle": "Bicycle Thieves",
+    "year": 1948,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #132",
+    "rank": 132
+  },
+  {
+    "imdbId": "tt15398776",
+    "title": "奥本海默",
+    "originalTitle": "Oppenheimer",
+    "year": 2023,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #133",
+    "rank": 133
+  },
+  {
+    "imdbId": "tt0055031",
+    "title": "纽伦堡大审判",
+    "originalTitle": "Judgment at Nuremberg",
+    "year": 1961,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #134",
+    "rank": 134
+  },
+  {
+    "imdbId": "tt0372784",
+    "title": "蝙蝠侠：开战时刻",
+    "originalTitle": "Batman Begins",
+    "year": 2005,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #135",
+    "rank": 135
+  },
+  {
+    "imdbId": "tt0107290",
+    "title": "侏罗纪公园",
+    "originalTitle": "Jurassic Park",
+    "year": 1993,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #136",
+    "rank": 136
+  },
+  {
+    "imdbId": "tt0059578",
+    "title": "黄昏双镖客",
+    "originalTitle": "For a Few Dollars More",
+    "year": 1965,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #137",
+    "rank": 137
+  },
+  {
+    "imdbId": "tt8503618",
+    "title": "汉密尔顿",
+    "originalTitle": "Hamilton",
+    "year": 2020,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #138",
+    "rank": 138
+  },
+  {
+    "imdbId": "tt0075314",
+    "title": "出租车司机",
+    "originalTitle": "Taxi Driver",
+    "year": 1976,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #139",
+    "rank": 139
+  },
+  {
+    "imdbId": "tt12042730",
+    "title": "極限返航",
+    "originalTitle": "Project Hail Mary",
+    "year": 2026,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #140",
+    "rank": 140
+  },
+  {
+    "imdbId": "tt0053291",
+    "title": "热情如火",
+    "originalTitle": "Some Like It Hot",
+    "year": 1959,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #141",
+    "rank": 141
+  },
+  {
+    "imdbId": "tt0469494",
+    "title": "血色将至",
+    "originalTitle": "There Will Be Blood",
+    "year": 2007,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #142",
+    "rank": 142
+  },
+  {
+    "imdbId": "tt10272386",
+    "title": "困在时间里的父亲",
+    "originalTitle": "The Father",
+    "year": 2020,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #143",
+    "rank": 143
+  },
+  {
+    "imdbId": "tt0012349",
+    "title": "寻子遇仙记",
+    "originalTitle": "The Kid",
+    "year": 1921,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #144",
+    "rank": 144
+  },
+  {
+    "imdbId": "tt0042192",
+    "title": "四面夏娃",
+    "originalTitle": "All About Eve",
+    "year": 1950,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #145",
+    "rank": 145
+  },
+  {
+    "imdbId": "tt0167404",
+    "title": "第六感",
+    "originalTitle": "The Sixth Sense",
+    "year": 1999,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #146",
+    "rank": 146
+  },
+  {
+    "imdbId": "tt0089881",
+    "title": "乱",
+    "originalTitle": "Ran",
+    "year": 1985,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #147",
+    "rank": 147
+  },
+  {
+    "imdbId": "tt0112641",
+    "title": "赌城风云",
+    "originalTitle": "Casino",
+    "year": 1995,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #148",
+    "rank": 148
+  },
+  {
+    "imdbId": "tt0084787",
+    "title": "怪形",
+    "originalTitle": "The Thing",
+    "year": 1982,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #149",
+    "rank": 149
+  },
+  {
+    "imdbId": "tt0477348",
+    "title": "老无所依",
+    "originalTitle": "No Country for Old Men",
+    "year": 2007,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #150",
+    "rank": 150
+  },
+  {
+    "imdbId": "tt1392214",
+    "title": "囚徒",
+    "originalTitle": "Prisoners",
+    "year": 2013,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #151",
+    "rank": 151
+  },
+  {
+    "imdbId": "tt1745960",
+    "title": "捍衛戰士：獨行俠",
+    "originalTitle": "Top Gun: Maverick",
+    "year": 2022,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #152",
+    "rank": 152
+  },
+  {
+    "imdbId": "tt0266697",
+    "title": "杀死比尔",
+    "originalTitle": "Kill Bill: Vol. 1",
+    "year": 2003,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #153",
+    "rank": 153
+  },
+  {
+    "imdbId": "tt0457430",
+    "title": "潘神的迷宮",
+    "originalTitle": "Pan's Labyrinth",
+    "year": 2006,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #154",
+    "rank": 154
+  },
+  {
+    "imdbId": "tt0105695",
+    "title": "不可饶恕",
+    "originalTitle": "Unforgiven",
+    "year": 1992,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #155",
+    "rank": 155
+  },
+  {
+    "imdbId": "tt0268978",
+    "title": "美丽心灵",
+    "originalTitle": "A Beautiful Mind",
+    "year": 2001,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #156",
+    "rank": 156
+  },
+  {
+    "imdbId": "tt0347149",
+    "title": "哈尔的移动城堡",
+    "originalTitle": "Howl's Moving Castle",
+    "year": 2004,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #157",
+    "rank": 157
+  },
+  {
+    "imdbId": "tt0040897",
+    "title": "碧血金沙",
+    "originalTitle": "The Treasure of the Sierra Madre",
+    "year": 1948,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #158",
+    "rank": 158
+  },
+  {
+    "imdbId": "tt0266543",
+    "title": "海底总动员",
+    "originalTitle": "Finding Nemo",
+    "year": 2003,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #159",
+    "rank": 159
+  },
+  {
+    "imdbId": "tt4729430",
+    "title": "克勞斯：聖誕節的秘密",
+    "originalTitle": "Klaus",
+    "year": 2019,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #160",
+    "rank": 160
+  },
+  {
+    "imdbId": "tt0055630",
+    "title": "大镖客",
+    "originalTitle": "Yojimbo",
+    "year": 1961,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #161",
+    "rank": 161
+  },
+  {
+    "imdbId": "tt0080678",
+    "title": "象人",
+    "originalTitle": "The Elephant Man",
+    "year": 1980,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #162",
+    "rank": 162
+  },
+  {
+    "imdbId": "tt0057115",
+    "title": "龍虎榜",
+    "originalTitle": "The Great Escape",
+    "year": 1963,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #163",
+    "rank": 163
+  },
+  {
+    "imdbId": "tt32820897",
+    "title": "鬼滅之刃劇場版 無限城篇",
+    "originalTitle": "Demon Slayer: Kimetsu No Yaiba Infinity Castle",
+    "year": 2025,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #164",
+    "rank": 164
+  },
+  {
+    "imdbId": "tt0071853",
+    "title": "巨蟒与圣杯",
+    "originalTitle": "Monty Python and the Holy Grail",
+    "year": 1975,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #165",
+    "rank": 165
+  },
+  {
+    "imdbId": "tt0046912",
+    "title": "電話情殺案",
+    "originalTitle": "Dial M for Murder",
+    "year": 1954,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #166",
+    "rank": 166
+  },
+  {
+    "imdbId": "tt1305806",
+    "title": "谜一样的双眼",
+    "originalTitle": "The Secret in Their Eyes",
+    "year": 2009,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #167",
+    "rank": 167
+  },
+  {
+    "imdbId": "tt0031381",
+    "title": "乱世佳人",
+    "originalTitle": "Gone with the Wind",
+    "year": 1939,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #168",
+    "rank": 168
+  },
+  {
+    "imdbId": "tt0120735",
+    "title": "两只大烟枪",
+    "originalTitle": "Lock, Stock and Two Smoking Barrels",
+    "year": 1998,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #169",
+    "rank": 169
+  },
+  {
+    "imdbId": "tt0071315",
+    "title": "唐人街",
+    "originalTitle": "Chinatown",
+    "year": 1974,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #170",
+    "rank": 170
+  },
+  {
+    "imdbId": "tt0346336",
+    "title": "灿烂人生",
+    "originalTitle": "The Best of Youth",
+    "year": 2003,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #171",
+    "rank": 171
+  },
+  {
+    "imdbId": "tt0434409",
+    "title": "V字仇杀队",
+    "originalTitle": "V for Vendetta",
+    "year": 2005,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #172",
+    "rank": 172
+  },
+  {
+    "imdbId": "tt0264464",
+    "title": "我知道你是谁",
+    "originalTitle": "Catch Me If You Can",
+    "year": 2002,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #173",
+    "rank": 173
+  },
+  {
+    "imdbId": "tt2096673",
+    "title": "头脑特工队",
+    "originalTitle": "Inside Out",
+    "year": 2015,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #174",
+    "rank": 174
+  },
+  {
+    "imdbId": "tt0117951",
+    "title": "迷幻列車",
+    "originalTitle": "Trainspotting",
+    "year": 1996,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #175",
+    "rank": 175
+  },
+  {
+    "imdbId": "tt5027774",
+    "title": "三块广告牌",
+    "originalTitle": "Three Billboards Outside Ebbing, Missouri",
+    "year": 2017,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #176",
+    "rank": 176
+  },
+  {
+    "imdbId": "tt0097165",
+    "title": "死亡诗社",
+    "originalTitle": "Dead Poets Society",
+    "year": 1989,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #177",
+    "rank": 177
+  },
+  {
+    "imdbId": "tt0042876",
+    "title": "罗生门",
+    "originalTitle": "Rashomon",
+    "year": 1950,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #178",
+    "rank": 178
+  },
+  {
+    "imdbId": "tt1201607",
+    "title": "哈利·波特与死亡圣器",
+    "originalTitle": "Harry Potter and the Deathly Hallows: Part 2",
+    "year": 2011,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #179",
+    "rank": 179
+  },
+  {
+    "imdbId": "tt0050212",
+    "title": "桂河大桥",
+    "originalTitle": "The Bridge on the River Kwai",
+    "year": 1957,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #180",
+    "rank": 180
+  },
+  {
+    "imdbId": "tt29623480",
+    "title": "荒野機器人",
+    "originalTitle": "The Wild Robot",
+    "year": 2024,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #181",
+    "rank": 181
+  },
+  {
+    "imdbId": "tt0072684",
+    "title": "巴里·林登",
+    "originalTitle": "Barry Lyndon",
+    "year": 1975,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #182",
+    "rank": 182
+  },
+  {
+    "imdbId": "tt0052618",
+    "title": "宾虚",
+    "originalTitle": "Ben-Hur",
+    "year": 1959,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #183",
+    "rank": 183
+  },
+  {
+    "imdbId": "tt1291584",
+    "title": "勇士",
+    "originalTitle": "Warrior",
+    "year": 2011,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #184",
+    "rank": 184
+  },
+  {
+    "imdbId": "tt0116282",
+    "title": "冰血暴",
+    "originalTitle": "Fargo",
+    "year": 1996,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #185",
+    "rank": 185
+  },
+  {
+    "imdbId": "tt2119532",
+    "title": "拉鋸戰",
+    "originalTitle": "Hacksaw Ridge",
+    "year": 2016,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #186",
+    "rank": 186
+  },
+  {
+    "imdbId": "tt1392190",
+    "title": "疯狂的麦克斯4：狂暴之路",
+    "originalTitle": "Mad Max: Fury Road",
+    "year": 2015,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #187",
+    "rank": 187
+  },
+  {
+    "imdbId": "tt0405159",
+    "title": "百万宝贝",
+    "originalTitle": "Million Dollar Baby",
+    "year": 2004,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #188",
+    "rank": 188
+  },
+  {
+    "imdbId": "tt0118849",
+    "title": "天堂的孩子",
+    "originalTitle": "Children of Heaven",
+    "year": 1997,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #189",
+    "rank": 189
+  },
+  {
+    "imdbId": "tt0382932",
+    "title": "美食总动员",
+    "originalTitle": "Ratatouille",
+    "year": 2007,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #190",
+    "rank": 190
+  },
+  {
+    "imdbId": "tt0096283",
+    "title": "龙猫",
+    "originalTitle": "My Neighbor Totoro",
+    "year": 1988,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #191",
+    "rank": 191
+  },
+  {
+    "imdbId": "tt0081398",
+    "title": "愤怒的公牛",
+    "originalTitle": "Raging Bull",
+    "year": 1980,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #192",
+    "rank": 192
+  },
+  {
+    "imdbId": "tt1205489",
+    "title": "老爷车",
+    "originalTitle": "Gran Torino",
+    "year": 2008,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #193",
+    "rank": 193
+  },
+  {
+    "imdbId": "tt2024544",
+    "title": "为奴十二年",
+    "originalTitle": "12 Years a Slave",
+    "year": 2013,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #194",
+    "rank": 194
+  },
+  {
+    "imdbId": "tt2278388",
+    "title": "布達佩斯大飯店",
+    "originalTitle": "The Grand Budapest Hotel",
+    "year": 2014,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #195",
+    "rank": 195
+  },
+  {
+    "imdbId": "tt0353969",
+    "title": "杀人回忆",
+    "originalTitle": "Memories of Murder",
+    "year": 2003,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #196",
+    "rank": 196
+  },
+  {
+    "imdbId": "tt0892769",
+    "title": "驯龙高手",
+    "originalTitle": "How to Train Your Dragon",
+    "year": 2010,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #197",
+    "rank": 197
+  },
+  {
+    "imdbId": "tt0112471",
+    "title": "情留半天",
+    "originalTitle": "Before Sunrise",
+    "year": 1995,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #198",
+    "rank": 198
+  },
+  {
+    "imdbId": "tt0083658",
+    "title": "银翼杀手",
+    "originalTitle": "Blade Runner",
+    "year": 1982,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #199",
+    "rank": 199
+  },
+  {
+    "imdbId": "tt0198781",
+    "title": "怪兽公司",
+    "originalTitle": "Monsters, Inc.",
+    "year": 2001,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #200",
+    "rank": 200
+  },
+  {
+    "imdbId": "tt2267998",
+    "title": "消失的爱人",
+    "originalTitle": "Gone Girl",
+    "year": 2014,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #201",
+    "rank": 201
+  },
+  {
+    "imdbId": "tt10872600",
+    "title": "蜘蛛侠：英雄无归",
+    "originalTitle": "Spider-Man: No Way Home",
+    "year": 2021,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #202",
+    "rank": 202
+  },
+  {
+    "imdbId": "tt0073195",
+    "title": "大白鲨",
+    "originalTitle": "Jaws",
+    "year": 1975,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #203",
+    "rank": 203
+  },
+  {
+    "imdbId": "tt1950186",
+    "title": "賽道狂人",
+    "originalTitle": "Ford v Ferrari",
+    "year": 2019,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #204",
+    "rank": 204
+  },
+  {
+    "imdbId": "tt0107207",
+    "title": "以父之名",
+    "originalTitle": "In the Name of the Father",
+    "year": 1993,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #205",
+    "rank": 205
+  },
+  {
+    "imdbId": "tt3011894",
+    "title": "生命中最抓狂的小事",
+    "originalTitle": "Wild Tales",
+    "year": 2014,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #206",
+    "rank": 206
+  },
+  {
+    "imdbId": "tt0015864",
+    "title": "淘金记",
+    "originalTitle": "The Gold Rush",
+    "year": 1925,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #207",
+    "rank": 207
+  },
+  {
+    "imdbId": "tt0015324",
+    "title": "福尔摩斯二世",
+    "originalTitle": "Sherlock Jr.",
+    "year": 1924,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #208",
+    "rank": 208
+  },
+  {
+    "imdbId": "tt0978762",
+    "title": "玛丽和马克思",
+    "originalTitle": "Mary and Max",
+    "year": 2009,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #209",
+    "rank": 209
+  },
+  {
+    "imdbId": "tt0077416",
+    "title": "猎鹿人",
+    "originalTitle": "The Deer Hunter",
+    "year": 1978,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #210",
+    "rank": 210
+  },
+  {
+    "imdbId": "tt0046268",
+    "title": "恐惧的代价",
+    "originalTitle": "The Wages of Fear",
+    "year": 1953,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #211",
+    "rank": 211
+  },
+  {
+    "imdbId": "tt30472557",
+    "title": "劇場版『鏈鋸人 蕾潔篇』",
+    "originalTitle": "Chainsaw Man - The Movie: Reze Arc",
+    "year": 2025,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #212",
+    "rank": 212
+  },
+  {
+    "imdbId": "tt0252488",
+    "title": "反斗学堂：新学期",
+    "originalTitle": "The Chaos Class Failed the Class",
+    "year": 1975,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #213",
+    "rank": 213
+  },
+  {
+    "imdbId": "tt0017925",
+    "title": "将军号",
+    "originalTitle": "The General",
+    "year": 1926,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #214",
+    "rank": 214
+  },
+  {
+    "imdbId": "tt3315342",
+    "title": "羅根",
+    "originalTitle": "Logan",
+    "year": 2017,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #215",
+    "rank": 215
+  },
+  {
+    "imdbId": "tt0075148",
+    "title": "洛奇",
+    "originalTitle": "Rocky",
+    "year": 1976,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #216",
+    "rank": 216
+  },
+  {
+    "imdbId": "tt5323662",
+    "title": "電影版 聲之形",
+    "originalTitle": "A Silent Voice: The Movie",
+    "year": 2016,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #217",
+    "rank": 217
+  },
+  {
+    "imdbId": "tt0325980",
+    "title": "加勒比海盗：黑珍珠号的诅咒",
+    "originalTitle": "Pirates of the Caribbean: The Curse of the Black Pearl",
+    "year": 2003,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #218",
+    "rank": 218
+  },
+  {
+    "imdbId": "tt0031679",
+    "title": "史密斯先生到华盛顿",
+    "originalTitle": "Mr. Smith Goes to Washington",
+    "year": 1939,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #219",
+    "rank": 219
+  },
+  {
+    "imdbId": "tt0046438",
+    "title": "东京物语",
+    "originalTitle": "Tokyo Story",
+    "year": 1953,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #220",
+    "rank": 220
+  },
+  {
+    "imdbId": "tt0113247",
+    "title": "恨",
+    "originalTitle": "La haine",
+    "year": 1995,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #221",
+    "rank": 221
+  },
+  {
+    "imdbId": "tt1895587",
+    "title": "驚爆焦點",
+    "originalTitle": "Spotlight",
+    "year": 2015,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #222",
+    "rank": 222
+  },
+  {
+    "imdbId": "tt0047296",
+    "title": "码头风云",
+    "originalTitle": "On the Waterfront",
+    "year": 1954,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #223",
+    "rank": 223
+  },
+  {
+    "imdbId": "tt0059742",
+    "title": "音樂之聲",
+    "originalTitle": "The Sound of Music",
+    "year": 1965,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #224",
+    "rank": 224
+  },
+  {
+    "imdbId": "tt0050986",
+    "title": "野草莓",
+    "originalTitle": "Wild Strawberries",
+    "year": 1957,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #225",
+    "rank": 225
+  },
+  {
+    "imdbId": "tt15097216",
+    "title": "杰伊·比姆",
+    "originalTitle": "Jai Bhim",
+    "year": 2021,
+    "imdbScore": 8.6,
+    "tag": "IMDb Top 250 #226",
+    "rank": 226
+  },
+  {
+    "imdbId": "tt0088247",
+    "title": "终结者",
+    "originalTitle": "The Terminator",
+    "year": 1984,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #227",
+    "rank": 227
+  },
+  {
+    "imdbId": "tt26548265",
+    "title": "因果报应",
+    "originalTitle": "Maharaja",
+    "year": 2024,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #228",
+    "rank": 228
+  },
+  {
+    "imdbId": "tt0036868",
+    "title": "黄金时代",
+    "originalTitle": "The Best Years of Our Lives",
+    "year": 1946,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #229",
+    "rank": 229
+  },
+  {
+    "imdbId": "tt0041959",
+    "title": "黑狱亡魂",
+    "originalTitle": "The Third Man",
+    "year": 1949,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #230",
+    "rank": 230
+  },
+  {
+    "imdbId": "tt0118715",
+    "title": "谋杀绿脚趾",
+    "originalTitle": "The Big Lebowski",
+    "year": 1998,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #231",
+    "rank": 231
+  },
+  {
+    "imdbId": "tt0381681",
+    "title": "日落巴黎",
+    "originalTitle": "Before Sunset",
+    "year": 2004,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #232",
+    "rank": 232
+  },
+  {
+    "imdbId": "tt0317705",
+    "title": "超人总动员",
+    "originalTitle": "The Incredibles",
+    "year": 2004,
+    "imdbScore": 8,
+    "tag": "IMDb Top 250 #233",
+    "rank": 233
+  },
+  {
+    "imdbId": "tt3170832",
+    "title": "房间",
+    "originalTitle": "Room",
+    "year": 2015,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #234",
+    "rank": 234
+  },
+  {
+    "imdbId": "tt1028532",
+    "title": "忠犬小八",
+    "originalTitle": "Hachi: A Dog's Tale",
+    "year": 2009,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #235",
+    "rank": 235
+  },
+  {
+    "imdbId": "tt0050976",
+    "title": "第七封印",
+    "originalTitle": "The Seventh Seal",
+    "year": 1957,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #236",
+    "rank": 236
+  },
+  {
+    "imdbId": "tt0395169",
+    "title": "卢旺达饭店",
+    "originalTitle": "Hotel Rwanda",
+    "year": 2004,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #237",
+    "rank": 237
+  },
+  {
+    "imdbId": "tt0091763",
+    "title": "野战排",
+    "originalTitle": "Platoon",
+    "year": 1986,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #238",
+    "rank": 238
+  },
+  {
+    "imdbId": "tt0070047",
+    "title": "驱魔人",
+    "originalTitle": "The Exorcist",
+    "year": 1973,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #239",
+    "rank": 239
+  },
+  {
+    "imdbId": "tt0129167",
+    "title": "铁巨人",
+    "originalTitle": "The Iron Giant",
+    "year": 1999,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #240",
+    "rank": 240
+  },
+  {
+    "imdbId": "tt1979320",
+    "title": "決戰終點線",
+    "originalTitle": "Rush",
+    "year": 2013,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #241",
+    "rank": 241
+  },
+  {
+    "imdbId": "tt0092005",
+    "title": "伴我同行",
+    "originalTitle": "Stand by Me",
+    "year": 1986,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #242",
+    "rank": 242
+  },
+  {
+    "imdbId": "tt0032138",
+    "title": "绿野仙踪",
+    "originalTitle": "The Wizard of Oz",
+    "year": 1939,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #243",
+    "rank": 243
+  },
+  {
+    "imdbId": "tt0058946",
+    "title": "阿尔及尔之战",
+    "originalTitle": "The Battle of Algiers",
+    "year": 1966,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #244",
+    "rank": 244
+  },
+  {
+    "imdbId": "tt0476735",
+    "title": "我的父亲，我的儿子",
+    "originalTitle": "My Father and My Son",
+    "year": 2005,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #245",
+    "rank": 245
+  },
+  {
+    "imdbId": "tt0019254",
+    "title": "圣女贞德蒙难记",
+    "originalTitle": "The Passion of Joan of Arc",
+    "year": 1928,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #246",
+    "rank": 246
+  },
+  {
+    "imdbId": "tt4016934",
+    "title": "小姐",
+    "originalTitle": "The Handmaiden",
+    "year": 2016,
+    "imdbScore": 8.1,
+    "tag": "IMDb Top 250 #247",
+    "rank": 247
+  },
+  {
+    "imdbId": "tt3417422",
+    "title": "视觉",
+    "originalTitle": "Drishyam",
+    "year": 2013,
+    "imdbScore": 8.4,
+    "tag": "IMDb Top 250 #248",
+    "rank": 248
+  },
+  {
+    "imdbId": "tt1954470",
+    "title": "瓦塞浦黑幫",
+    "originalTitle": "Gangs of Wasseypur",
+    "year": 2012,
+    "imdbScore": 8.2,
+    "tag": "IMDb Top 250 #249",
+    "rank": 249
+  },
+  {
+    "imdbId": "tt21626284",
+    "title": "迷途新娘",
+    "originalTitle": "Lost Ladies",
+    "year": 2023,
+    "imdbScore": 8.3,
+    "tag": "IMDb Top 250 #250",
+    "rank": 250
+  }
+]

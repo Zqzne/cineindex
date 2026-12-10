@@ -109,18 +109,160 @@ def poster_candidates(imdb_id: str, *values: Any) -> list[str]:
     return image_candidates(*values, f"https://images.metahub.space/poster/medium/{imdb_id}/img")
 
 
-def random_recommendations(exclude_ids: set[str] | None = None, count: int = 6) -> list[dict[str, Any]]:
-    pool = [item for item in RECOMMENDATION_POOL if item.get("imdbScore", 0) >= RECOMMENDATION_MIN_SCORE]
-    excluded = {item.lower() for item in (exclude_ids or set())}
-    eligible = [item for item in pool if item["imdbId"].lower() not in excluded]
-    if len(eligible) < count:
-        eligible = pool
-    selected = random.SystemRandom().sample(eligible, min(count, len(eligible)))
+def recommendation_card(item: dict[str, Any]) -> dict[str, Any]:
+    posters = item.get("posterCandidates") or poster_candidates(item["imdbId"])
+    return {**item, "poster": item.get("poster") or posters[0], "posterCandidates": posters}
+
+
+def imdb_top250_movies() -> list[dict[str, Any]]:
+    key = "recommendations:imdb-top250"
+    cached = cache_get(key)
+    if cached is not None:
+        return cached
+    try:
+        rows = json.loads((ROOT / "imdb_top250.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        rows = RECOMMENDATION_POOL
     movies = []
-    for item in selected:
-        posters = poster_candidates(item["imdbId"])
-        movies.append({**item, "poster": posters[0], "posterCandidates": posters})
+    seen = set()
+    for index, row in enumerate(rows if isinstance(rows, list) else [], 1):
+        imdb_id = str(row.get("imdbId") or "")
+        if not re.fullmatch(r"tt\d{7,8}", imdb_id, re.I) or imdb_id.lower() in seen:
+            continue
+        seen.add(imdb_id.lower())
+        score = as_float(row.get("imdbScore"))
+        if score is None or score < RECOMMENDATION_MIN_SCORE:
+            continue
+        movies.append({
+            "imdbId": imdb_id.lower(),
+            "title": plain_text(row.get("title") or row.get("originalTitle")),
+            "originalTitle": plain_text(row.get("originalTitle") or row.get("title")),
+            "year": row.get("year"),
+            "imdbScore": score,
+            "tag": plain_text(row.get("tag")) or f"IMDb Top 250 #{row.get('rank') or index}",
+        })
+    cache_set(key, movies, ttl=24 * 60 * 60)
     return movies
+
+
+def douban_hot_seed_movies() -> list[dict[str, Any]]:
+    key = "recommendations:douban-hot-seed"
+    cached = cache_get(key)
+    if cached is not None:
+        return cached
+    try:
+        rows = json.loads((ROOT / "douban_hot_seed.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        rows = []
+    movies = []
+    seen = set()
+    for row in rows if isinstance(rows, list) else []:
+        imdb_id = str(row.get("imdbId") or "").lower()
+        if not re.fullmatch(r"tt\d{7,8}", imdb_id) or imdb_id in seen:
+            continue
+        seen.add(imdb_id)
+        movies.append({
+            **row,
+            "imdbId": imdb_id,
+            "title": plain_text(row.get("title") or row.get("originalTitle")),
+            "originalTitle": plain_text(row.get("originalTitle") or row.get("title")),
+            "imdbScore": as_float(row.get("imdbScore")),
+            "tag": "豆瓣近期热门",
+        })
+    cache_set(key, movies, ttl=24 * 60 * 60)
+    return movies
+
+
+def fetch_douban_hot_movies() -> list[dict[str, Any]]:
+    key = "recommendations:douban-hot"
+    cached = cache_get(key)
+    if cached is not None:
+        return cached
+    seed_movies = douban_hot_seed_movies()
+    url = "https://m.douban.com/rexxar/api/v2/subject_collection/movie_hot/items?start=0&count=30"
+    try:
+        data = request_json(url, referer="https://m.douban.com/movie/", mobile=True, timeout=16)
+    except Exception:
+        cache_set(key, seed_movies, ttl=15 * 60)
+        return seed_movies
+    items = data.get("subject_collection_items", []) if isinstance(data, dict) else []
+
+    def resolve(item: dict[str, Any]) -> dict[str, Any] | None:
+        subject_id = re.search(r"(\d+)", str(item.get("url") or item.get("uri") or ""))
+        if not item.get("title") or not subject_id:
+            return None
+        try:
+            detail = fetch_douban_detail(subject_id.group(1))
+            match = match_douban_to_imdb(item, detail)
+        except Exception:
+            return None
+        if not match or not match.get("imdbId"):
+            return None
+        imdb_id = str(match["imdbId"]).lower()
+        cover = (item.get("cover") or {}).get("url") if isinstance(item.get("cover"), dict) else None
+        posters = poster_candidates(imdb_id, cover, match.get("poster"))
+        movie = {
+            "imdbId": imdb_id,
+            "title": plain_text(item.get("title")),
+            "originalTitle": plain_text(match.get("title") or detail.get("original_title")),
+            "year": match.get("year") or item.get("year") or detail.get("year"),
+            "imdbScore": None,
+            "tag": "豆瓣近期热门",
+            "poster": posters[0],
+            "posterCandidates": posters,
+        }
+        try:
+            movie["imdbScore"] = as_float(fetch_cinemeta(imdb_id).get("imdbScore"))
+        except Exception:
+            pass
+        return movie
+
+    movies = list(seed_movies)
+    movie_indexes = {movie["imdbId"]: index for index, movie in enumerate(movies)}
+    seen = set(movie_indexes)
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        futures = [executor.submit(resolve, item) for item in items if isinstance(item, dict)]
+        for future in as_completed(futures):
+            movie = future.result()
+            if not movie:
+                continue
+            if movie["imdbId"] in seen:
+                movies[movie_indexes[movie["imdbId"]]] = movie
+            else:
+                seen.add(movie["imdbId"])
+                movie_indexes[movie["imdbId"]] = len(movies)
+                movies.append(movie)
+    movies.sort(key=lambda item: str(item.get("year") or ""), reverse=True)
+    cache_set(key, movies, ttl=6 * 60 * 60)
+    return movies
+
+
+def random_recommendations(exclude_ids: set[str] | None = None, count: int = 6) -> list[dict[str, Any]]:
+    top250 = imdb_top250_movies()
+    douban_hot = fetch_douban_hot_movies()
+    excluded = {item.lower() for item in (exclude_ids or set())}
+    chooser = random.SystemRandom()
+
+    def sample_source(source: list[dict[str, Any]], needed: int) -> list[dict[str, Any]]:
+        eligible = [item for item in source if item["imdbId"].lower() not in excluded]
+        return chooser.sample(eligible, min(needed, len(eligible)))
+
+    hot_count = min(3, len(douban_hot))
+    selected = sample_source(douban_hot, hot_count)
+    selected.extend(sample_source(top250, count - len(selected)))
+    selected_ids = {item["imdbId"].lower() for item in selected}
+    if len(selected) < count:
+        remaining = [
+            item for item in [*douban_hot, *top250]
+            if item["imdbId"].lower() not in excluded and item["imdbId"].lower() not in selected_ids
+        ]
+        selected.extend(chooser.sample(remaining, min(count - len(selected), len(remaining))))
+        selected_ids = {item["imdbId"].lower() for item in selected}
+    if len(selected) < count:
+        fallback = [item for item in [*douban_hot, *top250] if item["imdbId"].lower() not in selected_ids]
+        selected.extend(chooser.sample(fallback, min(count - len(selected), len(fallback))))
+    chooser.shuffle(selected)
+    return [recommendation_card(item) for item in selected[:count]]
 
 
 def allowed_image_url(value: str) -> bool:
