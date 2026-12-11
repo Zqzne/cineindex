@@ -919,14 +919,20 @@ def fetch_douban_detail(subject_id: str) -> dict[str, Any]:
     if cached is not None:
         return cached
     subject_url = f"https://movie.douban.com/subject/{subject_id}/"
-    detail = request_json(
-        f"https://m.douban.com/rexxar/api/v2/movie/{subject_id}",
-        referer=subject_url,
-        mobile=True,
-        timeout=14,
-    )
-    cache_set(key, detail, ttl=30 * 60)
-    return detail
+    last_error = None
+    for mobile in (True, False):
+        try:
+            detail = request_json(
+                f"https://m.douban.com/rexxar/api/v2/movie/{subject_id}",
+                referer=subject_url,
+                mobile=mobile,
+                timeout=14,
+            )
+            cache_set(key, detail, ttl=30 * 60)
+            return detail
+        except Exception as exc:
+            last_error = exc
+    raise last_error if last_error else ValueError("豆瓣条目详情暂时无法访问")
 
 
 def douban_people(detail: dict[str, Any], field: str) -> list[str]:
@@ -1268,6 +1274,7 @@ def fetch_douban(
     last_error = None
     attempts = []
     seen_attempts = set()
+    matched_attempt = ""
     for value in (query, title):
         key = identity_key(value)
         if key and key not in seen_attempts:
@@ -1291,6 +1298,7 @@ def fetch_douban(
             # releases. Keep nearby candidates and let identity evidence decide.
             candidates = rank_douban_candidates(items, title, year, attempt)[:4]
             if candidates:
+                matched_attempt = attempt
                 break
     if not candidates:
         if last_error:
@@ -1336,6 +1344,13 @@ def fetch_douban(
         for left in expected_keys for right in selected_keys
     )
     fallback_confident = fallback_title_match and (selected_year_distance is None or selected_year_distance <= 1)
+    # Douban can return a localized title whose original-title field is only available
+    # in the detail response. If that request is rate limited, retain a sole exact-year
+    # result obtained by searching the exact original title.
+    original_title_search = bool(title_keys(matched_attempt) & title_keys(title))
+    exact_year_candidates = [candidate for candidate in candidates if str(candidate.get("year") or "") == year]
+    sole_exact_year_result = len(exact_year_candidates) == 1 and selected_year_distance == 0
+    fallback_confident = fallback_confident or (original_title_search and sole_exact_year_result)
     if (detail and not best_strong) or (not detail and not fallback_confident):
         source["status"] = "missing"
         source["message"] = "未找到足够匹配的豆瓣条目"
