@@ -689,7 +689,7 @@ def fetch_imdb_rating_fallback(imdb_id: str) -> float | None:
         except Exception:
             pass
 
-    cache_set(key, score, ttl=6 * 60 * 60)
+    cache_set(key, score, ttl=6 * 60 * 60 if score is not None else 15 * 60)
     return score
 
 
@@ -913,6 +913,58 @@ def translated_chinese_search(query: str, year: int | None = None) -> list[dict[
     return matches[:10]
 
 
+def fetch_douban_html_detail(subject_id: str) -> dict[str, Any]:
+    """Recover public Douban metadata when the JSON detail endpoint is rate limited."""
+    document = request_text(
+        f"https://m.douban.com/movie/subject/{subject_id}/",
+        referer="https://m.douban.com/",
+        mobile=True,
+        timeout=14,
+    )
+
+    def class_text(class_name: str) -> str:
+        match = re.search(rf'<div[^>]+class="[^"]*\b{re.escape(class_name)}\b[^"]*"[^>]*>(.*?)</div>', document, re.I | re.S)
+        return plain_text(match.group(1)) if match else ""
+
+    title = class_text("sub-title")
+    if not title:
+        raise ValueError("豆瓣移动页未返回条目详情")
+    original_title = re.sub(r"\s*[（(](?:19|20)\d{2}[）)]\s*$", "", class_text("sub-original-title"))
+    meta_text = class_text("sub-meta")
+    meta_parts = [plain_text(part) for part in meta_text.split("/") if plain_text(part)]
+    year_match = re.search(r"(19|20)\d{2}", meta_text)
+    year = year_match.group(0) if year_match else ""
+    runtime_match = re.search(r"片长\s*(\d+)\s*分钟", meta_text)
+    genres = [part for part in meta_parts[1:3] if not re.search(r"\d{4}-\d{2}-\d{2}|\d+分钟", part)]
+    countries = [part for part in meta_parts[:1] if part and not re.search(r"\d{4}-\d{2}-\d{2}", part)]
+
+    attributes: dict[str, dict[str, str]] = {}
+    for tag in re.findall(r"<meta\b[^>]*>", document, re.I):
+        values = dict(re.findall(r'([\w:-]+)="([^"]*)"', tag))
+        key = values.get("itemprop") or values.get("property") or values.get("name")
+        if key:
+            attributes[key] = values
+    rating = {
+        "value": as_float(attributes.get("ratingValue", {}).get("content")),
+        "count": compact_number(attributes.get("reviewCount", {}).get("content")),
+    }
+    intro_match = re.search(r'<section[^>]+class="[^"]*subject-intro[^"]*"[^>]*>.*?<p[^>]*>(.*?)</p>', document, re.I | re.S)
+    intro = plain_text(intro_match.group(1)) if intro_match else ""
+    poster = attributes.get("image", {}).get("content") or attributes.get("og:image", {}).get("content")
+    return {
+        "title": title,
+        "original_title": original_title,
+        "year": year,
+        "rating": rating,
+        "pic": {"large": poster, "normal": poster},
+        "genres": genres,
+        "countries": countries,
+        "runtime": f"{runtime_match.group(1)} min" if runtime_match else "",
+        "intro": intro,
+        "aka": [],
+    }
+
+
 def fetch_douban_detail(subject_id: str) -> dict[str, Any]:
     key = f"douban-detail:{subject_id}"
     cached = cache_get(key)
@@ -932,7 +984,12 @@ def fetch_douban_detail(subject_id: str) -> dict[str, Any]:
             return detail
         except Exception as exc:
             last_error = exc
-    raise last_error if last_error else ValueError("豆瓣条目详情暂时无法访问")
+    try:
+        detail = fetch_douban_html_detail(subject_id)
+        cache_set(key, detail, ttl=30 * 60)
+        return detail
+    except Exception as html_error:
+        raise last_error if last_error else html_error
 
 
 def douban_people(detail: dict[str, Any], field: str) -> list[str]:
@@ -1305,6 +1362,21 @@ def fetch_douban(
             source["message"] = "豆瓣暂时无法访问"
         return source, {}
 
+    original_title_search = bool(title_keys(matched_attempt) & title_keys(title))
+    if original_title_search:
+        # Search can return several same-year localizations for one original title.
+        # Douban's exact suggestion endpoint usually identifies the intended subject.
+        try:
+            suggested_ids = {
+                str(item.get("id") or "") for item in douban_suggest_once(title)
+                if str(item.get("id") or "").isdigit()
+            }
+            suggested_candidates = [candidate for candidate in candidates if str(candidate.get("id") or "") in suggested_ids]
+            if suggested_candidates:
+                candidates = suggested_candidates
+        except Exception:
+            pass
+
     details: dict[str, dict[str, Any]] = {}
     subject_ids = list(dict.fromkeys(candidate.get("id") for candidate in candidates if candidate.get("id")))
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -1347,11 +1419,11 @@ def fetch_douban(
     # Douban can return a localized title whose original-title field is only available
     # in the detail response. If that request is rate limited, retain a sole exact-year
     # result obtained by searching the exact original title.
-    original_title_search = bool(title_keys(matched_attempt) & title_keys(title))
     exact_year_candidates = [candidate for candidate in candidates if str(candidate.get("year") or "") == year]
     sole_exact_year_result = len(exact_year_candidates) == 1 and selected_year_distance == 0
     fallback_confident = fallback_confident or (original_title_search and sole_exact_year_result)
-    if (detail and not best_strong) or (not detail and not fallback_confident):
+    confirmed_original_title = original_title_search and sole_exact_year_result
+    if (detail and not best_strong and not confirmed_original_title) or (not detail and not fallback_confident):
         source["status"] = "missing"
         source["message"] = "未找到足够匹配的豆瓣条目"
         return source, {}
