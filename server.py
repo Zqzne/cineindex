@@ -794,15 +794,21 @@ def fetch_douban_short_reviews(subject_url: str) -> list[dict[str, Any]]:
     if cached is not None:
         return cached
     url = f"https://m.douban.com/rexxar/api/v2/movie/{subject_id}/interests?count=20&order_by=hot&start=0"
-    try:
-        data = request_json(
-            url,
-            referer=f"https://m.douban.com/movie/subject/{subject_id}/",
-            mobile=True,
-            timeout=14,
-        )
-    except Exception:
-        cache_set(key, [], ttl=15 * 60)
+    data = None
+    for mobile in (True, False):
+        try:
+            data = request_json(
+                url,
+                referer=f"https://m.douban.com/movie/subject/{subject_id}/",
+                mobile=mobile,
+                timeout=14,
+            )
+            break
+        except Exception:
+            continue
+    if data is None:
+        # Do not keep a transient outage looking like "no reviews" for a long time.
+        cache_set(key, [], ttl=1 * 60)
         return []
     reviews = []
     seen = set()
@@ -1246,15 +1252,24 @@ def fetch_douban(
             seen_attempts.add(key)
             attempts.append(plain_text(value))
     for attempt in attempts:
+        items = []
         try:
             items = douban_search_once(attempt)
-            if items:
-                # Source years can differ by one, especially around festival/year-boundary
-                # releases. Keep nearby candidates and let identity evidence decide.
-                candidates = rank_douban_candidates(items, title, year, attempt)[:4]
-                break
         except Exception as exc:
             last_error = exc
+        if not items:
+            # The mobile search API is more prone to rate limiting than the public
+            # suggestion endpoint. Use the latter before giving up on a title.
+            try:
+                items = douban_suggest_once(attempt)
+            except Exception as exc:
+                last_error = exc
+        if items:
+            # Source years can differ by one, especially around festival/year-boundary
+            # releases. Keep nearby candidates and let identity evidence decide.
+            candidates = rank_douban_candidates(items, title, year, attempt)[:4]
+            if candidates:
+                break
     if not candidates:
         if last_error:
             source["message"] = "豆瓣暂时无法访问"
@@ -2159,7 +2174,13 @@ def aggregate_movie(imdb_id: str, query: str = "", refresh: bool = False) -> dic
         },
         "aggregatedAt": now_iso(),
     }
-    cache_set(key, movie)
+    retry_needed = any(
+        source.get("status") == "error"
+        or "暂时无法访问" in str(source.get("message") or "")
+        or "未找到足够匹配" in str(source.get("message") or "")
+        for source in ratings.values()
+    ) or (bool(douban_source.get("url")) and not douban_reviews)
+    cache_set(key, movie, ttl=2 * 60 if retry_needed else CACHE_TTL)
     return movie
 
 
