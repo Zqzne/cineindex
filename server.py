@@ -114,6 +114,27 @@ def recommendation_card(item: dict[str, Any]) -> dict[str, Any]:
     return {**item, "poster": item.get("poster") or posters[0], "posterCandidates": posters}
 
 
+def hydrate_imdb_scores(movies: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Fill recommendation badges that were cached before a rating became available."""
+    missing = [movie for movie in movies if as_float(movie.get("imdbScore")) is None]
+    if not missing:
+        return movies
+
+    def load(movie: dict[str, Any]) -> float | None:
+        try:
+            return as_float(fetch_cinemeta(movie["imdbId"]).get("imdbScore"))
+        except Exception:
+            return None
+
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        futures = [executor.submit(load, movie) for movie in missing]
+        for movie, future in zip(missing, futures):
+            score = future.result()
+            if score is not None:
+                movie["imdbScore"] = score
+    return movies
+
+
 def imdb_top250_movies() -> list[dict[str, Any]]:
     key = "recommendations:imdb-top250"
     cached = cache_get(key)
@@ -233,13 +254,14 @@ def fetch_douban_hot_movies() -> list[dict[str, Any]]:
                 movie_indexes[movie["imdbId"]] = len(movies)
                 movies.append(movie)
     movies.sort(key=lambda item: str(item.get("year") or ""), reverse=True)
+    movies = hydrate_imdb_scores(movies)
     cache_set(key, movies, ttl=6 * 60 * 60)
     return movies
 
 
 def random_recommendations(exclude_ids: set[str] | None = None, count: int = 6) -> list[dict[str, Any]]:
     top250 = imdb_top250_movies()
-    douban_hot = fetch_douban_hot_movies()
+    douban_hot = hydrate_imdb_scores(fetch_douban_hot_movies())
     excluded = {item.lower() for item in (exclude_ids or set())}
     chooser = random.SystemRandom()
 
