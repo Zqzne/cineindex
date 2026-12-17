@@ -2190,11 +2190,16 @@ def build_viewing_advice(movie: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def aggregate_movie(imdb_id: str, query: str = "", refresh: bool = False) -> dict[str, Any]:
+def aggregate_movie(imdb_id: str, query: str = "", refresh: bool = False, progress=None) -> dict[str, Any]:
+    def emit(event_type: str, **payload: Any) -> None:
+        if progress:
+            progress({"type": event_type, **payload})
+
     key = f"detail:{imdb_id}"
     if not refresh:
         cached = cache_get(key)
         if cached:
+            emit("base", movie=cached)
             return cached
 
     base = fetch_cinemeta(imdb_id)
@@ -2202,6 +2207,46 @@ def aggregate_movie(imdb_id: str, query: str = "", refresh: bool = False) -> dic
     title = base["title"]
     year = str(base.get("year") or "")
     directors = base.get("director", [])
+    localized: dict[str, Any] = {}
+    douban_reviews: list[dict[str, Any]] = []
+    english_reviews: list[dict[str, Any]] = []
+
+    imdb = source_base("IMDb")
+    imdb.update({
+        "max": 10,
+        "score": base.get("imdbScore"),
+        "url": base.get("imdbUrl"),
+        "status": "ok" if base.get("imdbScore") else "missing",
+        "message": "" if base.get("imdbScore") else "该片暂无 IMDb 评分",
+    })
+    ratings = {"imdb": imdb}
+
+    def build_movie() -> dict[str, Any]:
+        posters = poster_candidates(imdb_id, localized.get("poster"), base.get("poster"))
+        return {
+            **base,
+            "localizedTitle": localized.get("title") or title,
+            "originalTitle": localized.get("originalTitle") or title,
+            "year": localized.get("year") or base.get("year"),
+            "aka": localized.get("aka", []),
+            "genres": localized.get("genres") or base.get("genres", []),
+            "countries": localized.get("countries") or base.get("countries", []),
+            "director": localized.get("director") or base.get("director", []),
+            "cast": localized.get("cast") or base.get("cast", []),
+            "synopsis": localized.get("synopsis") or base.get("synopsis", ""),
+            "poster": posters[0],
+            "posterCandidates": posters,
+            "backdropCandidates": image_candidates(base.get("backdrop"), f"https://images.metahub.space/background/medium/{imdb_id}/img"),
+            "ratings": dict(ratings),
+            "composite": calculate_composite(ratings),
+            "shortReviews": {
+                "zh": douban_reviews,
+                "en": english_reviews,
+            },
+            "aggregatedAt": now_iso(),
+        }
+
+    emit("base", movie=build_movie())
 
     douban_source, localized = fetch_douban(
         title,
@@ -2214,30 +2259,34 @@ def aggregate_movie(imdb_id: str, query: str = "", refresh: bool = False) -> dic
     if not base.get("year") and localized.get("year"):
         base["year"] = localized["year"]
         year = str(localized["year"])
+    ratings["douban"] = douban_source
+    emit("details", movie=build_movie())
 
     candidates = title_candidates(base, localized, query)
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = {
-            "letterboxd": pool.submit(fetch_letterboxd, base, candidates),
-            "rottentomatoes": pool.submit(fetch_rottentomatoes, base, candidates),
-            "metacritic": pool.submit(fetch_metacritic, base, candidates),
+        future_names = {
+            pool.submit(fetch_letterboxd, base, candidates): "letterboxd",
+            pool.submit(fetch_rottentomatoes, base, candidates): "rottentomatoes",
+            pool.submit(fetch_metacritic, base, candidates): "metacritic",
+            pool.submit(fetch_douban_short_reviews, douban_source.get("url", "")): "doubanReviews",
         }
-        douban_review_future = pool.submit(fetch_douban_short_reviews, douban_source.get("url", ""))
-        sources = {"douban": douban_source}
-        for name, future in futures.items():
+        for future in as_completed(future_names):
+            name = future_names[future]
             try:
-                sources[name] = future.result()
+                result = future.result()
             except Exception:
-                sources[name] = source_base({"letterboxd": "Letterboxd", "rottentomatoes": "烂番茄", "metacritic": "Metacritic"}[name])
-        try:
-            douban_reviews = douban_review_future.result()
-        except Exception:
-            douban_reviews = []
+                result = None
+            if name == "doubanReviews":
+                douban_reviews = result or []
+                continue
+            if result is None:
+                result = source_base({"letterboxd": "Letterboxd", "rottentomatoes": "烂番茄", "metacritic": "Metacritic"}[name])
+            ratings[name] = result
+            emit("rating", key=name, source=result, composite=calculate_composite(ratings))
 
-    english_reviews = []
     seen_english_reviews = set()
     for name in ("letterboxd", "rottentomatoes", "metacritic"):
-        for review in (sources.get(name) or {}).get("shortReviews", []):
+        for review in (ratings.get(name) or {}).get("shortReviews", []):
             text = plain_text(review.get("text"))
             dedupe_key = normalize(text)
             if not text or dedupe_key in seen_english_reviews:
@@ -2249,40 +2298,7 @@ def aggregate_movie(imdb_id: str, query: str = "", refresh: bool = False) -> dic
         if len(english_reviews) >= 12:
             break
 
-    imdb = source_base("IMDb")
-    imdb.update({
-        "max": 10,
-        "score": base.get("imdbScore"),
-        "url": base.get("imdbUrl"),
-        "status": "ok" if base.get("imdbScore") else "missing",
-        "message": "" if base.get("imdbScore") else "该片暂无 IMDb 评分",
-    })
-    ratings = {"imdb": imdb, "douban": sources["douban"], "letterboxd": sources["letterboxd"], "metacritic": sources["metacritic"], "rottentomatoes": sources["rottentomatoes"]}
-    posters = poster_candidates(imdb_id, localized.get("poster"), base.get("poster"))
-
-    composite = calculate_composite(ratings)
-    movie = {
-        **base,
-        "localizedTitle": localized.get("title") or title,
-        "originalTitle": localized.get("originalTitle") or title,
-        "year": localized.get("year") or base.get("year"),
-        "aka": localized.get("aka", []),
-        "genres": localized.get("genres") or base.get("genres", []),
-        "countries": localized.get("countries") or base.get("countries", []),
-        "director": localized.get("director") or base.get("director", []),
-        "cast": localized.get("cast") or base.get("cast", []),
-        "synopsis": localized.get("synopsis") or base.get("synopsis", ""),
-        "poster": posters[0],
-        "posterCandidates": posters,
-        "backdropCandidates": image_candidates(base.get("backdrop"), f"https://images.metahub.space/background/medium/{imdb_id}/img"),
-        "ratings": ratings,
-        "composite": composite,
-        "shortReviews": {
-            "zh": douban_reviews,
-            "en": english_reviews,
-        },
-        "aggregatedAt": now_iso(),
-    }
+    movie = build_movie()
     retry_needed = any(
         source.get("status") == "error"
         or "暂时无法访问" in str(source.get("message") or "")
@@ -2319,6 +2335,36 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def send_movie_stream(self, imdb_id: str, query: str, refresh: bool) -> None:
+        self.send_response(200)
+        self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
+        self.send_header("Cache-Control", "no-store, no-transform")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Connection", "close")
+        self.end_headers()
+        self.close_connection = True
+
+        def send_event(event: dict[str, Any]) -> None:
+            body = json.dumps(event, ensure_ascii=False).encode("utf-8") + b"\n"
+            self.wfile.write(body)
+            self.wfile.flush()
+
+        try:
+            movie = aggregate_movie(imdb_id, query, refresh, progress=send_event)
+            send_event({"type": "complete", "movie": movie})
+        except (BrokenPipeError, ConnectionResetError):
+            return
+        except urllib.error.HTTPError as exc:
+            try:
+                send_event({"type": "error", "error": f"数据源返回 HTTP {exc.code}"})
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+        except Exception as exc:
+            try:
+                send_event({"type": "error", "error": f"暂时无法获取电影资料：{exc}"})
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+
     def do_GET(self) -> None:
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
@@ -2352,14 +2398,17 @@ class Handler(BaseHTTPRequestHandler):
                     return
                 self.send_json(search_movies(query, year))
                 return
-            if path == "/api/movie":
+            if path in ("/api/movie", "/api/movie/stream"):
                 imdb_id = params.get("imdb", [""])[0].lower()
                 if not re.fullmatch(r"tt\d{7,8}", imdb_id):
                     self.send_json({"error": "无效的 IMDb 编号"}, 400)
                     return
                 query = plain_text(params.get("q", [""])[0])[:120]
                 refresh = params.get("refresh", [""])[0] == "1"
-                self.send_json(aggregate_movie(imdb_id, query, refresh))
+                if path.endswith("/stream"):
+                    self.send_movie_stream(imdb_id, query, refresh)
+                else:
+                    self.send_json(aggregate_movie(imdb_id, query, refresh))
                 return
             if path.startswith("/api/"):
                 self.send_json({"error": "接口不存在"}, 404)

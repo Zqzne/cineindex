@@ -134,7 +134,8 @@
     }
     .autocomplete-item { display: flex; align-items: center; gap: 13px; width: 100%; padding: 10px 13px; border: 0; text-align: left; background: #fff; }
     .autocomplete-item + .autocomplete-item { border-top: 1px solid #eff0eb; }
-    .autocomplete-item:hover { background: #f5f7ec; }
+    .autocomplete-item:hover, .autocomplete-item.active { background: #f5f7ec; }
+    .autocomplete-item.active { box-shadow: inset 3px 0 0 #a9c943; }
     .autocomplete-item img { width: 32px; height: 45px; object-fit: cover; border-radius: 5px; background: #dce0e7; }
     .autocomplete-item strong { display: block; font-size: 13px; }
     .autocomplete-item small { color: var(--muted); font-size: 11px; }
@@ -159,7 +160,7 @@
     .visual-caption { position: absolute; left: 105px; bottom: 53px; display: flex; align-items: center; gap: 9px; color: #9eabc1; font-size: 10px; letter-spacing: 1.5px; }
     .visual-caption::before { content: ""; width: 22px; height: 1px; background: #67748b; }
 
-    .section { margin-top: 68px; }
+    .section { margin-top: 68px; scroll-margin-top: 90px; }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
     .section-kicker { margin-bottom: 8px; color: #7f8a43; font-size: 10px; font-weight: 800; letter-spacing: 1.9px; text-transform: uppercase; }
     .section-heading h2 { margin: 0; font-size: 26px; letter-spacing: -1px; }
@@ -190,20 +191,26 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     .loading-card strong { display: block; margin-bottom: 6px; font-size: 15px; }
     .loading-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .movie-progress { display: flex; align-items: center; gap: 9px; margin: 0 0 16px; color: #78836a; font-size: 11px; }
+    .movie-progress .spinner { width: 16px; height: 16px; border-width: 2px; }
     .skeleton { position: relative; overflow: hidden; border-radius: 10px; background: #e8e9e4; }
     .skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent); animation: shimmer 1.3s infinite; }
     @keyframes shimmer { to { transform: translateX(100%); } }
 
     .movie-hero {
-      position: relative; display: grid; grid-template-columns: 210px minmax(0, 1fr) 245px; gap: 34px; overflow: hidden;
+      position: relative; display: grid; grid-template-columns: 210px minmax(0, 1fr) 245px; grid-template-areas: "poster main composite"; gap: 34px; overflow: hidden;
       padding: 34px; border-radius: 28px; color: #fff; background: var(--night); box-shadow: var(--shadow);
     }
     .movie-hero::before { content: ""; position: absolute; inset: 0; opacity: .15; background-image: var(--movie-backdrop, none); background-position: center 30%; background-size: cover; filter: blur(2px); transform: scale(1.04); }
     .movie-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,27,46,.97), rgba(17,27,46,.87) 55%, rgba(17,27,46,.8)); }
     .movie-poster, .movie-main, .composite-card { position: relative; z-index: 2; }
+    .movie-poster { grid-area: poster; }
+    .movie-main { grid-area: main; }
+    .composite-card { grid-area: composite; }
     .movie-poster img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 15px; background: var(--night-soft); box-shadow: 0 20px 45px rgba(0,0,0,.35); }
     .movie-poster .imdb-link { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 13px; color: #b4bed0; font-size: 10px; }
     .movie-poster .imdb-link:hover { color: var(--lime); }
+    .movie-mobile-imdb { display: none; }
     .movie-main { align-self: center; min-width: 0; }
     .movie-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
     .movie-badge { padding: 5px 9px; border: 1px solid rgba(255,255,255,.16); border-radius: 6px; color: #c5cede; background: rgba(255,255,255,.05); font-size: 10px; }
@@ -212,8 +219,10 @@
     .movie-facts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 20px; color: #d0d7e3; font-size: 12px; }
     .movie-facts span { display: inline-flex; align-items: center; gap: 6px; }
     .movie-facts span + span::before { content: "·"; margin-right: 8px; color: #66748c; }
-    .movie-synopsis { max-width: 650px; margin: 20px 0 0; color: #acb7ca; font-size: 12px; line-height: 1.9; overflow-wrap: anywhere; white-space: pre-wrap; }
-    .credits { display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); }
+    .movie-synopsis { position: relative; z-index: 2; grid-area: synopsis; max-width: 650px; margin: 20px 0 0; }
+    .movie-synopsis p { margin: 0; color: #acb7ca; font-size: 12px; line-height: 1.9; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .synopsis-toggle { display: none; min-height: 44px; margin-top: 4px; padding: 0; border: 0; color: var(--lime); background: transparent; font-size: 11px; font-weight: 750; }
+    .credits { position: relative; z-index: 2; grid-area: credits; display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); }
     .credit-label { display: block; margin-bottom: 7px; color: #7f8ba1; font-size: 9px; font-weight: 750; letter-spacing: 1.4px; }
     .credit-value { color: #d4dbe7; font-size: 11px; line-height: 1.75; }
     .composite-card { align-self: center; padding: 23px; border-radius: 20px; color: var(--ink); background: rgba(255,255,255,.96); box-shadow: 0 20px 50px rgba(0,0,0,.2); }
@@ -331,6 +340,11 @@
     .rating-link .icon { width: 13px; height: 13px; }
     .rating-card.unavailable .rating-value strong { color: #b7bdc4; }
     .rating-card.unavailable .rating-subtitle { color: #a0a7af; line-height: 1.5; }
+    .rating-card.is-pending:hover { transform: none; box-shadow: none; }
+    .rating-pending-score { width: 64px; height: 39px; margin-top: 25px; }
+    .rating-pending-line { width: 72%; height: 10px; margin-top: 14px; }
+    .rating-pending-track { height: 5px; margin-top: 22px; }
+    .rating-pending-note { margin-top: 18px; padding-top: 13px; border-top: 1px solid #eff0ec; color: #8b939d; font-size: 10px; }
 
     .comparison-panel { display: grid; grid-template-columns: 1.25fr .75fr; gap: 30px; margin-top: 16px; padding: 27px 29px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.72); }
     .comparison-title { margin: 0 0 18px; font-size: 13px; }
@@ -422,9 +436,9 @@
       .hero-visual { display: none; }
       .hero-description { max-width: 580px; }
       .results-grid { grid-template-columns: repeat(2, 1fr); }
-      .movie-hero { grid-template-columns: 150px minmax(0, 1fr); }
-      .composite-card { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 22px; }
-      .composite-top { display: none; }
+      .movie-hero { grid-template-columns: 150px minmax(0, 1fr); grid-template-areas: "poster main" "composite composite"; }
+      .composite-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 22px; }
+      .composite-top { grid-column: 1 / -1; }
       .score-ring { width: 105px; height: 105px; margin: 0; }
       .score-ring strong { font-size: 32px; }
       .composite-verdict { text-align: left; }
@@ -449,10 +463,10 @@
       .source-word-row { gap: 6px; margin-bottom: 22px; }
       .source-word { padding: 5px 7px; font-size: 9px; }
       .search-shell { min-height: 60px; padding: 7px 7px 7px 12px; gap: 5px; }
-      .search-shell input { font-size: 13px; }
+      .search-shell input { font-size: 16px; }
       .search-shell > .icon { width: 17px; }
       .year-wrap { width: 52px; padding-left: 7px; }
-      .year-wrap input { width: 45px; font-size: 12px; }
+      .year-wrap input { width: 45px; font-size: 16px; }
       .search-submit { height: 44px; padding: 0 12px; font-size: 12px; }
       .search-submit .icon { display: none; }
       .search-hint { font-size: 9px; }
@@ -463,18 +477,24 @@
       .section-heading p { font-size: 11px; }
       .featured-actions { align-items: flex-end; flex-direction: column; gap: 12px; }
       .results-grid { grid-template-columns: 1fr; }
-      .movie-hero { grid-template-columns: 95px minmax(0, 1fr); gap: 18px; padding: 20px; border-radius: 22px; }
+      .movie-hero { grid-template-columns: 95px minmax(0, 1fr); grid-template-areas: "poster main" "composite composite" "synopsis synopsis" "credits credits"; gap: 18px; padding: 20px; border-radius: 22px; }
+      .movie-main { display: contents; }
+      .movie-heading { position: relative; z-index: 2; grid-area: main; align-self: center; min-width: 0; }
       .movie-main h2 { font-size: 26px; letter-spacing: -1px; }
       .original-title { font-size: 11px; }
-      .movie-badges { margin-bottom: 10px; }
-      .movie-badge { padding: 4px 6px; font-size: 8px; }
+      .movie-badges { display: none; }
       .movie-facts { gap: 5px 8px; margin-top: 12px; font-size: 9px; }
       .movie-facts span + span::before { margin-right: 3px; }
-      .movie-synopsis { display: block; margin-top: 14px; font-size: 10px; line-height: 1.75; }
-      .credits { grid-template-columns: 1fr; gap: 12px; margin-top: 14px; padding-top: 12px; }
+      .movie-synopsis { max-width: none; margin: 0; }
+      .movie-synopsis p { display: -webkit-box; overflow: hidden; font-size: 11px; line-height: 1.8; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+      .movie-synopsis.expanded p { display: block; overflow: visible; }
+      .synopsis-toggle { display: inline-flex; align-items: center; }
+      .credits { grid-template-columns: 1fr; gap: 12px; margin: 0; padding-top: 14px; }
       .credit-label { font-size: 8px; margin-bottom: 4px; }
-      .credit-value { font-size: 9px; }
+      .credit-value { font-size: 10px; }
+      .movie-poster { align-self: start; }
       .movie-poster .imdb-link { display: none; }
+      .movie-mobile-imdb { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: #b4bed0; font-size: 10px; }
       .composite-card { grid-template-columns: auto 1fr; gap: 15px; padding: 15px; }
       .score-ring { width: 85px; height: 85px; }
       .score-ring::before { inset: 8px; }
@@ -483,6 +503,9 @@
       .composite-verdict { font-size: 12px; }
       .composite-count { font-size: 9px; }
       .composite-actions { grid-column: 1 / -1; min-width: 0; }
+      .soft-button, .review-switch { min-height: 44px; }
+      .rating-link, .review-link { min-height: 44px; align-items: center; }
+      .review-link { display: inline-flex; }
       .advice-panel { padding: 20px; border-radius: 19px; }
       .advice-head { flex-direction: column; gap: 12px; }
       .advice-title { font-size: 20px; }
@@ -516,6 +539,7 @@
       .year-wrap { width: 48px; padding-left: 5px; }
       .year-wrap input { width: 40px; }
       .search-submit { padding: 0 10px; }
+      .score-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -559,7 +583,7 @@
         <form class="search-shell" id="searchForm" role="search">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <label class="sr-only" for="searchInput">电影名称或 IMDb 编号</label>
-          <input id="searchInput" name="q" type="search" placeholder="搜索电影名称、英文名或 IMDb 编号" autocomplete="off" maxlength="120">
+          <input id="searchInput" name="q" type="search" placeholder="搜索电影名称、英文名或 IMDb 编号" autocomplete="off" maxlength="120" role="combobox" aria-autocomplete="list" aria-controls="autocomplete" aria-expanded="false">
           <div class="year-wrap">
             <label class="sr-only" for="yearInput">上映年份（可选）</label>
             <input id="yearInput" name="year" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="年份">
@@ -568,7 +592,7 @@
             <span>搜索</span>
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </button>
-          <div class="autocomplete" id="autocomplete" hidden></div>
+          <div class="autocomplete" id="autocomplete" role="listbox" aria-label="电影搜索建议" hidden></div>
         </form>
         <div class="search-hint"><span>支持中文 / 英文 / IMDb 编号</span><span>结果缓存 30 分钟</span></div>
         <div class="trending">
@@ -602,7 +626,7 @@
     <section class="section" id="movieSection" hidden aria-live="polite">
       <div id="movieLoading" class="loading-card">
         <span class="spinner" aria-hidden="true"></span>
-        <div><strong>正在汇总各平台评分</strong><p>通常需要几秒钟，部分网站响应可能较慢。</p></div>
+        <div><strong>正在读取影片资料</strong><p>基础信息会先显示，各平台评分随后逐步更新。</p></div>
       </div>
       <div id="movieError" class="inline-error" hidden></div>
       <div id="movieContent"></div>
@@ -703,7 +727,9 @@
       let requestSerial = 0;
       let searchRequestSerial = 0;
       let autocompleteRequestSerial = 0;
+      let autocompleteIndex = -1;
       let composing = false;
+      let movieAbortController = null;
       let featuredIds = [];
       let featuredLoading = false;
 
@@ -813,6 +839,38 @@
         return data;
       }
 
+      async function streamMovie(params, onEvent, signal) {
+        const response = await fetch(`/api/movie/stream?${params}`, {
+          headers: { Accept: "application/x-ndjson" },
+          signal,
+        });
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          throw new Error(data.error || `请求失败（${response.status}）`);
+        }
+        if (!response.body) throw new Error("当前浏览器不支持渐进加载");
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        const processLine = line => {
+          if (!line.trim()) return;
+          const event = JSON.parse(line);
+          if (event.type === "error") throw new Error(event.error || "影片资料加载失败");
+          onEvent(event);
+        };
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop() || "";
+          lines.forEach(processLine);
+        }
+        buffer += decoder.decode();
+        processLine(buffer);
+      }
+
       function showToastError(error) {
         toast(error.message || "操作失败，请稍后重试");
       }
@@ -905,23 +963,55 @@
         }
       }
 
+      function hideAutocomplete() {
+        const box = $("#autocomplete");
+        box.hidden = true;
+        autocompleteIndex = -1;
+        $("#searchInput").setAttribute("aria-expanded", "false");
+        $("#searchInput").removeAttribute("aria-activedescendant");
+        $$(".autocomplete-item", box).forEach(item => {
+          item.classList.remove("active");
+          item.setAttribute("aria-selected", "false");
+        });
+      }
+
+      function setAutocompleteActive(index) {
+        const items = $$(".autocomplete-item", $("#autocomplete"));
+        if (!items.length) return;
+        autocompleteIndex = (index + items.length) % items.length;
+        items.forEach((item, itemIndex) => {
+          const active = itemIndex === autocompleteIndex;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-selected", String(active));
+        });
+        const activeItem = items[autocompleteIndex];
+        $("#searchInput").setAttribute("aria-activedescendant", activeItem.id);
+        activeItem.scrollIntoView({ block: "nearest" });
+      }
+
+      function selectAutocomplete(item) {
+        lastQuery = item.dataset.title;
+        $("#searchInput").value = lastQuery;
+        hideAutocomplete();
+        $("#searchInput").focus({ preventScroll: true });
+        loadMovie(item.dataset.imdb, lastQuery);
+      }
+
       function renderAutocomplete(results) {
         const box = $("#autocomplete");
+        hideAutocomplete();
         if (!results.length) {
-          box.hidden = true;
+          box.innerHTML = "";
           return;
         }
-        box.innerHTML = results.slice(0, 5).map(movie => `<button class="autocomplete-item" type="button" data-imdb="${escapeHtml(movie.imdbId)}" data-title="${escapeHtml(movie.title)}">
+        box.innerHTML = results.slice(0, 5).map((movie, index) => `<button class="autocomplete-item" id="autocomplete-option-${index}" type="button" role="option" aria-selected="false" tabindex="-1" data-imdb="${escapeHtml(movie.imdbId)}" data-title="${escapeHtml(movie.title)}">
           ${posterImage(movie, `${movie.title}海报`, 'loading="lazy"')}
           <span class="autocomplete-text"><strong>${escapeHtml(movie.title)}</strong><small>${escapeHtml(movie.year || "年份未知")}${movie.cast ? ` · ${escapeHtml(movie.cast.split(",").slice(0, 2).join(" / "))}` : ""}</small></span>
         </button>`).join("");
         box.hidden = false;
+        $("#searchInput").setAttribute("aria-expanded", "true");
         bindImageFallbacks(box);
-        $$(".autocomplete-item", box).forEach(button => button.addEventListener("click", () => {
-          box.hidden = true;
-          lastQuery = button.dataset.title;
-          loadMovie(button.dataset.imdb, lastQuery);
-        }));
+        $$(".autocomplete-item", box).forEach(button => button.addEventListener("click", () => selectAutocomplete(button)));
       }
 
       async function performSearch(event) {
@@ -942,7 +1032,7 @@
           return;
         }
         lastQuery = query;
-        $("#autocomplete").hidden = true;
+        hideAutocomplete();
         $("#searchError").hidden = true;
         $("#searchButton").disabled = true;
         $("#searchResults").innerHTML = `<div class="loading-card" style="grid-column:1/-1"><span class="spinner"></span><div><strong>正在搜索电影</strong><p>匹配片名与上映年份…</p></div></div>`;
@@ -979,6 +1069,15 @@
 
       function ratingCard(key, source) {
         const meta = platformMeta[key];
+        if (source.status === "pending") {
+          return `<article class="rating-card ${meta.className} is-pending" data-rating="${key}" aria-label="${meta.name}评分加载中" aria-busy="true">
+            <div class="rating-head"><div class="platform-name"><span class="platform-logo ${meta.className}">${meta.logo}</span><span class="platform-label">${meta.name}</span></div><span class="rating-status" title="正在获取"></span></div>
+            <div class="rating-pending-score skeleton" aria-hidden="true"></div>
+            <div class="rating-pending-line skeleton" aria-hidden="true"></div>
+            <div class="rating-pending-track skeleton" aria-hidden="true"></div>
+            <div class="rating-pending-note">正在获取平台评分…</div>
+          </article>`;
+        }
         const available = source.status === "ok" && Number(source.score) > 0;
         const score = available ? formatScore(source.score, source.max) : "—";
         const progress = available ? Math.min(100, Number(source.score) / Number(source.max) * 100) : 0;
@@ -1000,7 +1099,7 @@
           extra = `<div class="rating-extra"><span>Popcornmeter</span><strong>${scoreText}</strong><div class="rating-extra-note">${notes.join(" · ") || "观众评分暂缺"}</div></div>`;
         }
         const url = safeUrl(source.url);
-        return `<article class="rating-card ${meta.className} ${available ? "" : "unavailable"}" aria-label="${meta.name}评分">
+        return `<article class="rating-card ${meta.className} ${available ? "" : "unavailable"}" data-rating="${key}" aria-label="${meta.name}评分">
           <div class="rating-head"><div class="platform-name"><span class="platform-logo ${meta.className}">${meta.logo}</span><span class="platform-label">${meta.name}</span></div><span class="rating-status ${available ? "ok" : source.status === "error" ? "error" : ""}" title="${escapeHtml(source.message || (available ? "已获取" : "暂无"))}"></span></div>
           <div class="rating-value"><strong>${score}</strong><span>/ ${escapeHtml(source.max || "—")}</span></div>
           <div class="rating-subtitle">${escapeHtml(subtitle)}</div>
@@ -1013,10 +1112,12 @@
 
       function renderComparison(ratings) {
         const colors = { imdb: "#e2b616", douban: "#2f9f68", letterboxd: "#ef8b45", metacritic: "#2879d0", rottentomatoes: "#e4443f" };
-        const rows = Object.entries(ratings).map(([key, source]) => {
-          const available = source.status === "ok" && Number(source.score) > 0;
+        const rows = Object.keys(platformMeta).map(key => {
+          const source = ratings[key];
+          const available = source?.status === "ok" && Number(source.score) > 0;
           const normalized = available ? Number(source.score) / Number(source.max) * 10 : 0;
-          return `<div class="bar-row"><span class="bar-label">${platformMeta[key].name}</span><div class="bar-track"><div class="bar-fill" style="width:${normalized * 10}%;--bar-color:${colors[key]}"></div></div><span class="bar-value">${available ? `${normalized.toFixed(1)} / 10` : "—"}</span></div>`;
+          const value = available ? `${normalized.toFixed(1)} / 10` : source ? "—" : "加载中";
+          return `<div class="bar-row"><span class="bar-label">${platformMeta[key].name}</span><div class="bar-track"><div class="bar-fill" style="width:${normalized * 10}%;--bar-color:${colors[key]}"></div></div><span class="bar-value">${value}</span></div>`;
         }).join("");
         return `<div class="comparison-panel"><div><h3 class="comparison-title">标准化评分对比</h3>${rows}</div><div class="comparison-note"><strong>为什么要折算？</strong><p>不同平台使用 5、10 或 100 分制。折算仅用于观察整体趋势；烂番茄是好评率，Metacritic 是影评人共识分，不能与原分完全等同。User score 和 Popcornmeter 仅作附加展示，不参与综合分折算。</p></div></div>`;
       }
@@ -1088,56 +1189,134 @@
         $(".review-switch", nextCard)?.focus({ preventScroll: true });
       }
 
-      function renderMovie(movie) {
-        reviewIndexes = { zh: 0, en: 0 };
-        const composite = movie.composite || {};
-        const score = composite.score;
-        const ringDegrees = score === null || score === undefined ? 0 : Number(score) * 36;
+      function renderMovieHero(movie) {
         const genres = (movie.genres || []).slice(0, 4);
         const countries = (movie.countries || []).slice(0, 3);
         const directors = (movie.director || []).slice(0, 3);
         const cast = (movie.cast || []).slice(0, 6);
         const facts = [movie.year, movie.runtime, countries.join(" / "), genres.join(" / ")].filter(Boolean);
-        const ratings = movie.ratings || {};
-        const times = Object.values(ratings).map(source => `<span><i></i>${escapeHtml(source.name)} ${formatTime(source.retrievedAt)}</span>`).join("");
-
-        $("#movieContent").innerHTML = `
-          <article class="movie-hero" id="movieHero">
-            <div class="movie-poster">
-              ${posterImage(movie, `${movie.localizedTitle || movie.title}海报`)}
-              <a class="imdb-link" href="${escapeHtml(safeUrl(movie.imdbUrl))}" target="_blank" rel="noopener noreferrer">IMDb ${escapeHtml(movie.imdbId)} ${arrowIcon}</a>
-            </div>
-            <div class="movie-main">
+        const composite = movie.composite || {};
+        const score = composite.score;
+        const ringDegrees = score === null || score === undefined ? 0 : Number(score) * 36;
+        return `<article class="movie-hero" id="movieHero">
+          <div class="movie-poster">
+            ${posterImage(movie, `${movie.localizedTitle || movie.title}海报`)}
+            <a class="imdb-link" href="${escapeHtml(safeUrl(movie.imdbUrl))}" target="_blank" rel="noopener noreferrer">IMDb ${escapeHtml(movie.imdbId)} ${arrowIcon}</a>
+          </div>
+          <div class="movie-main">
+            <div class="movie-heading">
               <div class="movie-badges">${facts.slice(0, 3).map(fact => `<span class="movie-badge">${escapeHtml(fact)}</span>`).join("")}</div>
               <h2>${escapeHtml(movie.localizedTitle || movie.title)}</h2>
               <div class="original-title">${escapeHtml(movie.originalTitle || movie.title)}</div>
               <div class="movie-facts">${facts.map(fact => `<span>${escapeHtml(fact)}</span>`).join("")}</div>
-              <p class="movie-synopsis">${escapeHtml(movie.synopsis || "暂无剧情简介。")}</p>
-              <div class="credits">
-                <div><span class="credit-label">DIRECTOR · 导演</span><div class="credit-value">${escapeHtml(directors.join(" / ") || "资料暂缺")}</div></div>
-                <div><span class="credit-label">CAST · 主演</span><div class="credit-value">${escapeHtml(cast.join(" / ") || "资料暂缺")}</div></div>
-              </div>
+              <a class="movie-mobile-imdb" href="${escapeHtml(safeUrl(movie.imdbUrl))}" target="_blank" rel="noopener noreferrer">IMDb ${escapeHtml(movie.imdbId)} ↗</a>
             </div>
-            <aside class="composite-card">
-              <div class="composite-top"><span class="composite-label">综合参考分</span><button class="info-button" id="compositeInfo" type="button" aria-label="查看综合分说明">i</button></div>
-              <div class="score-ring" style="--score:${ringDegrees}deg"><div class="score-ring-content"><strong>${score === null || score === undefined ? "—" : Number(score).toFixed(1)}</strong><small>OUT OF 10</small></div></div>
-              <div class="composite-verdict">${escapeHtml(verdict(score))}</div>
-              <div class="composite-count">${escapeHtml(composite.available || 0)} / ${escapeHtml(composite.total || 5)} 个平台参与折算<br>仅作快速参考</div>
-              <div class="composite-actions"><button class="soft-button" id="refreshMovie" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>刷新</button><button class="soft-button" id="copySummary" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>复制摘要</button></div>
-            </aside>
-          </article>
-          ${renderShortReviews(movie.shortReviews)}
-          <div class="section-heading" style="margin-top:34px"><div><div class="section-kicker">Ratings overview</div><h2>各平台评分</h2></div><p>分数实时来自原站公开数据；缺失项会明确标注。</p></div>
-          <div class="score-grid">${Object.keys(platformMeta).map(key => ratingCard(key, ratings[key] || { name: platformMeta[key].name, status: "error", message: "暂无数据" })).join("")}</div>
-          ${renderComparison(ratings)}
-          <div class="source-times">${times}</div>`;
+            <div class="movie-synopsis" id="movieSynopsis">
+              <p id="movieSynopsisText">${escapeHtml(movie.synopsis || "暂无剧情简介。")}</p>
+              <button class="synopsis-toggle" id="synopsisToggle" type="button" aria-expanded="false" aria-controls="movieSynopsisText">展开简介</button>
+            </div>
+            <div class="credits">
+              <div><span class="credit-label">DIRECTOR · 导演</span><div class="credit-value">${escapeHtml(directors.join(" / ") || "资料暂缺")}</div></div>
+              <div><span class="credit-label">CAST · 主演</span><div class="credit-value">${escapeHtml(cast.join(" / ") || "资料暂缺")}</div></div>
+            </div>
+          </div>
+          <aside class="composite-card">
+            <div class="composite-top"><span class="composite-label">综合参考分</span><button class="info-button" id="compositeInfo" type="button" aria-label="查看综合分说明">i</button></div>
+            <div class="score-ring" style="--score:${ringDegrees}deg"><div class="score-ring-content"><strong>${score === null || score === undefined ? "—" : Number(score).toFixed(1)}</strong><small>OUT OF 10</small></div></div>
+            <div class="composite-verdict">${escapeHtml(verdict(score))}</div>
+            <div class="composite-count">${escapeHtml(composite.available || 0)} / ${escapeHtml(composite.total || 5)} 个平台参与折算<br>仅作快速参考</div>
+            <div class="composite-actions"><button class="soft-button" id="refreshMovie" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>刷新</button><button class="soft-button" id="copySummary" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>复制摘要</button></div>
+          </aside>
+        </article>`;
+      }
 
-        applyMovieBackdrop(movie);
+      function bindMovieHero() {
+        applyMovieBackdrop(currentMovie);
+        bindImageFallbacks($("#movieHero"));
         $("#compositeInfo").addEventListener("click", openSources);
-        $("#refreshMovie").addEventListener("click", () => loadMovie(movie.imdbId, lastQuery, { refresh: true }));
-        $("#copySummary").addEventListener("click", () => copySummary(movie));
-        bindShortReviewSwitches($("#movieContent"));
-        bindImageFallbacks($("#movieContent"));
+        $("#refreshMovie").addEventListener("click", () => loadMovie(currentMovie.imdbId, lastQuery, { refresh: true }));
+        $("#copySummary").addEventListener("click", () => copySummary(currentMovie));
+        $("#synopsisToggle").addEventListener("click", event => {
+          const expanded = event.currentTarget.getAttribute("aria-expanded") !== "true";
+          event.currentTarget.setAttribute("aria-expanded", String(expanded));
+          event.currentTarget.textContent = expanded ? "收起简介" : "展开简介";
+          $("#movieSynopsis").classList.toggle("expanded", expanded);
+        });
+        const synopsisText = $("#movieSynopsisText");
+        $("#synopsisToggle").hidden = synopsisText.scrollHeight <= synopsisText.clientHeight;
+      }
+
+      function updateMovieHero(movie) {
+        const template = document.createElement("template");
+        template.innerHTML = renderMovieHero(movie);
+        $("#movieHero").replaceWith(template.content.firstElementChild);
+        bindMovieHero();
+      }
+
+      function updateSourceTimes(ratings) {
+        $("#sourceTimes").innerHTML = Object.values(ratings).map(source => `<span><i></i>${escapeHtml(source.name)} ${formatTime(source.retrievedAt)}</span>`).join("");
+      }
+
+      function updateComposite(composite = {}, pending = false) {
+        const score = composite.score;
+        const ring = $(".score-ring", $("#movieHero"));
+        ring.style.setProperty("--score", `${score === null || score === undefined ? 0 : Number(score) * 36}deg`);
+        $(".score-ring strong", $("#movieHero")).textContent = score === null || score === undefined ? "—" : Number(score).toFixed(1);
+        $(".composite-verdict", $("#movieHero")).textContent = pending ? "评分汇总中" : verdict(score);
+        $(".composite-count", $("#movieHero")).innerHTML = `${escapeHtml(composite.available || 0)} / ${escapeHtml(composite.total || 5)} 个平台参与折算<br>仅作快速参考`;
+      }
+
+      function updateComparison(ratings) {
+        $("#comparisonContainer").innerHTML = renderComparison(ratings);
+      }
+
+      function renderRatings(movie) {
+        const ratings = movie.ratings || {};
+        $("#ratingGrid").innerHTML = Object.keys(platformMeta).map(key => ratingCard(key, ratings[key] || { name: platformMeta[key].name, status: "pending" })).join("");
+        updateComparison(ratings);
+        updateSourceTimes(ratings);
+        updateComposite(movie.composite, true);
+      }
+
+      function updateRating(key, source, composite) {
+        const template = document.createElement("template");
+        template.innerHTML = ratingCard(key, source);
+        $(`[data-rating="${key}"]`, $("#ratingGrid")).replaceWith(template.content.firstElementChild);
+        updateComposite(composite, true);
+        updateComparison(currentMovie.ratings);
+        updateSourceTimes(currentMovie.ratings);
+      }
+
+      function updateReviews(reviews) {
+        $("#reviewsContainer").innerHTML = renderShortReviews(reviews);
+        bindShortReviewSwitches($("#reviewsContainer"));
+      }
+
+      function updateMovieProgress(pending) {
+        const loaded = Object.keys(currentMovie?.ratings || {}).length;
+        const progress = $("#movieProgress");
+        progress.hidden = !pending;
+        $("span", progress).textContent = `已返回 ${loaded} / 5 个平台，其余评分将在后台继续加载。`;
+        $("#ratingGrid").setAttribute("aria-busy", String(pending));
+        $("#movieSection").setAttribute("aria-busy", String(pending));
+        if ($("#refreshMovie")) $("#refreshMovie").disabled = pending;
+        updateComposite(currentMovie?.composite, pending);
+      }
+
+      function renderMovie(movie) {
+        reviewIndexes = { zh: 0, en: 0 };
+        $("#movieContent").innerHTML = `
+          ${renderMovieHero(movie)}
+          <div class="section-heading" style="margin-top:34px"><div><div class="section-kicker">Ratings overview</div><h2>各平台评分</h2></div><p>基础资料先显示，各平台评分完成后逐个更新。</p></div>
+          <div class="movie-progress" id="movieProgress" role="status"><i class="spinner" aria-hidden="true"></i><span></span></div>
+          <div class="score-grid" id="ratingGrid" aria-busy="true"></div>
+          <div id="comparisonContainer"></div>
+          <div class="source-times" id="sourceTimes"></div>
+          <div id="reviewsContainer"></div>`;
+        bindMovieHero();
+        renderRatings(movie);
+        updateReviews(movie.shortReviews);
+        updateMovieProgress(true);
         requestAnimationFrame(() => $$(".rating-track span, .bar-fill", $("#movieContent")).forEach(element => {
           const width = element.style.width;
           element.style.width = "0";
@@ -1193,30 +1372,77 @@
 
       async function loadMovie(imdbId, query = "", options = {}) {
         const serial = ++requestSerial;
+        movieAbortController?.abort();
+        const controller = new AbortController();
+        movieAbortController = controller;
+        const keepPrevious = options.refresh && currentMovie?.imdbId === imdbId && $("#movieContent").children.length;
         $("#movieSection").hidden = false;
-        $("#movieLoading").hidden = false;
+        $("#movieSection").setAttribute("aria-busy", "true");
+        $("#movieLoading").hidden = Boolean(keepPrevious);
         $("#movieError").hidden = true;
-        $("#movieContent").innerHTML = "";
-        $("#autocomplete").hidden = true;
+        if (!keepPrevious) {
+          currentMovie = null;
+          $("#movieContent").innerHTML = "";
+        } else {
+          updateMovieProgress(true);
+        }
+        hideAutocomplete();
         lastQuery = query || lastQuery;
+        let completed = false;
         try {
           const params = new URLSearchParams({ imdb: imdbId });
           if (lastQuery) params.set("q", lastQuery);
           if (options.refresh) params.set("refresh", "1");
-          const movie = await fetchJson(`/api/movie?${params}`);
-          if (serial !== requestSerial) return;
-          currentMovie = movie;
-          renderMovie(movie);
-          saveHistory(movie);
-          history.replaceState(null, "", `#${movie.imdbId}`);
-          $("#movieLoading").hidden = true;
-          $("#movieSection").scrollIntoView({ behavior: "smooth", block: "start" });
+          await streamMovie(params, event => {
+            if (serial !== requestSerial) return;
+            if (event.type === "base") {
+              currentMovie = event.movie;
+              $("#movieLoading").hidden = true;
+              renderMovie(currentMovie);
+              saveHistory(currentMovie);
+              history.replaceState(null, "", `#${currentMovie.imdbId}`);
+              $("#movieSection").scrollIntoView({ behavior: "smooth", block: "start" });
+              return;
+            }
+            if (event.type === "details") {
+              currentMovie = event.movie;
+              updateMovieHero(currentMovie);
+              renderRatings(currentMovie);
+              updateMovieProgress(true);
+              return;
+            }
+            if (event.type === "rating") {
+              currentMovie.ratings[event.key] = event.source;
+              currentMovie.composite = event.composite;
+              updateRating(event.key, event.source, event.composite);
+              updateMovieProgress(true);
+              return;
+            }
+            if (event.type === "complete") {
+              completed = true;
+              currentMovie = event.movie;
+              renderRatings(currentMovie);
+              updateReviews(currentMovie.shortReviews);
+              updateMovieProgress(false);
+              saveHistory(currentMovie);
+            }
+          }, controller.signal);
+          if (!completed && serial === requestSerial) throw new Error("评分连接提前中断，请刷新重试");
         } catch (error) {
           if (serial !== requestSerial) return;
           $("#movieLoading").hidden = true;
-          $("#movieError").textContent = `${error.message}。请检查网络后重试，或换一个片名。`;
+          const hasPartialContent = Boolean(currentMovie && $("#movieContent").children.length);
+          $("#movieError").textContent = hasPartialContent
+            ? `部分评分未能加载：${error.message}。已显示的内容仍可查看，你可以点击刷新重试。`
+            : `${error.message}。请检查网络后重试，或换一个片名。`;
           $("#movieError").hidden = false;
-          $("#movieSection").scrollIntoView({ behavior: "smooth", block: "start" });
+          if (hasPartialContent) updateMovieProgress(false);
+          else {
+            $("#movieSection").setAttribute("aria-busy", "false");
+            $("#movieSection").scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        } finally {
+          if (serial === requestSerial) movieAbortController = null;
         }
       }
 
@@ -1237,16 +1463,14 @@
         clearTimeout(searchTimer);
         const serial = ++autocompleteRequestSerial;
         const query = $("#searchInput").value.trim();
-        if (query.length < 2 && !/^tt\d{5,}/i.test(query)) {
-          $("#autocomplete").hidden = true;
-          return;
-        }
+        hideAutocomplete();
+        if (query.length < 2 && !/^tt\d{5,}/i.test(query)) return;
         searchTimer = setTimeout(async () => {
           try {
             const data = await fetchJson(`/api/search?${new URLSearchParams({ q: query })}`);
             if (serial === autocompleteRequestSerial && $("#searchInput").value.trim() === query) renderAutocomplete(data.results || []);
           } catch {
-            if (serial === autocompleteRequestSerial && $("#searchInput").value.trim() === query) $("#autocomplete").hidden = true;
+            if (serial === autocompleteRequestSerial && $("#searchInput").value.trim() === query) hideAutocomplete();
           }
         }, 380);
       }
@@ -1257,17 +1481,39 @@
         composing = true;
         clearTimeout(searchTimer);
         autocompleteRequestSerial++;
-        $("#autocomplete").hidden = true;
+        hideAutocomplete();
       });
       $("#searchInput").addEventListener("compositionend", () => {
         composing = false;
         scheduleAutocomplete();
       });
       $("#searchInput").addEventListener("keydown", event => {
-        if (event.key === "Escape") $("#autocomplete").hidden = true;
+        if (composing) return;
+        const box = $("#autocomplete");
+        if (event.key === "Escape" && !box.hidden) {
+          event.preventDefault();
+          hideAutocomplete();
+          return;
+        }
+        if (event.key === "Tab") {
+          hideAutocomplete();
+          return;
+        }
+        if (box.hidden) return;
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          const step = event.key === "ArrowDown" ? 1 : -1;
+          setAutocompleteActive(autocompleteIndex < 0 ? (step > 0 ? 0 : -1) : autocompleteIndex + step);
+          return;
+        }
+        if (event.key === "Enter" && autocompleteIndex >= 0) {
+          event.preventDefault();
+          const item = $$(".autocomplete-item", box)[autocompleteIndex];
+          if (item) selectAutocomplete(item);
+        }
       });
       document.addEventListener("click", event => {
-        if (!event.target.closest(".search-shell")) $("#autocomplete").hidden = true;
+        if (!event.target.closest(".search-shell")) hideAutocomplete();
       });
       $$(".trending button").forEach(button => button.addEventListener("click", () => {
         $("#searchInput").value = button.dataset.query;
