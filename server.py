@@ -657,6 +657,46 @@ def search_movies(query: str, year: int | None = None) -> dict[str, Any]:
     return payload
 
 
+def fetch_imdb_graphql_rating(imdb_id: str) -> float | None:
+    """Read IMDb's own rating from the GraphQL endpoint used by imdb.com.
+
+    The title HTML page sits behind an AWS WAF challenge for non-browser
+    clients, so scraping JSON-LD fails even when IMDb clearly has a rating.
+    """
+    query = (
+        "query CineIndexTitleRating($id: ID!) {"
+        " title(id: $id) { ratingsSummary { aggregateRating } }"
+        "}"
+    )
+    payload = json.dumps({
+        "query": query,
+        "variables": {"id": imdb_id},
+        "operationName": "CineIndexTitleRating",
+    }).encode("utf-8")
+    request = urllib.request.Request(
+        "https://api.graphql.imdb.com/",
+        data=payload,
+        method="POST",
+        headers={
+            "User-Agent": UA,
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "x-imdb-client-name": "imdb-web-next",
+            "x-imdb-user-country": "US",
+            "x-imdb-user-language": "en-US",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=12) as response:
+            data = json.loads(response.read().decode("utf-8", errors="replace"))
+    except Exception:
+        return None
+    title = (data.get("data") or {}).get("title") if isinstance(data, dict) else None
+    summary = (title or {}).get("ratingsSummary") if isinstance(title, dict) else None
+    value = as_float((summary or {}).get("aggregateRating")) if isinstance(summary, dict) else None
+    return value if value is not None and value <= 10 else None
+
+
 def fetch_imdb_rating_fallback(imdb_id: str) -> float | None:
     """Fill Cinemeta's rating gaps without substituting another platform's score."""
     key = f"imdb-rating-fallback:{imdb_id}"
@@ -675,6 +715,9 @@ def fetch_imdb_rating_fallback(imdb_id: str) -> float | None:
                 score = None
     except (OSError, ValueError, TypeError):
         pass
+
+    if score is None:
+        score = fetch_imdb_graphql_rating(imdb_id)
 
     if score is None:
         try:
