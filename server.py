@@ -615,11 +615,12 @@ def infer_year_from_imdb(base: dict[str, Any], query: str = "") -> Any:
 
 
 def search_movies(query: str, year: int | None = None) -> dict[str, Any]:
-    key = f"search:v2:{search_key(query)}:{year or ''}"
+    key = f"search:v3:{search_key(query)}:{year or ''}"
     cached = cache_get(key)
     if cached:
         return cached
     cacheable = True
+    unavailable = False
 
     if re.fullmatch(r"tt\d{7,8}", query, re.I):
         imdb_id = query.lower()
@@ -637,21 +638,23 @@ def search_movies(query: str, year: int | None = None) -> dict[str, Any]:
                 "type": "movie",
             }]
         except Exception:
+            unavailable = True
             results = []
     else:
         try:
             results = imdb_search(query)
         except Exception:
+            unavailable = True
             results = []
         if contains_cjk(query):
             results, cacheable = chinese_search_fallback(query, results, year)
 
     if year:
-        exact = [item for item in results if str(item.get("year")) == str(year)]
-        if exact:
-            results = exact
+        results = [item for item in results if str(item.get("year")) == str(year)]
 
     payload = {"query": query, "results": results[:10]}
+    if unavailable and not results:
+        payload["unavailable"] = True
     if results and cacheable:
         cache_set(key, payload, ttl=6 * 60 * 60)
     return payload
